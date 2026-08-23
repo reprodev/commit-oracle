@@ -267,5 +267,5 @@ Apache License 2.0
 
 <p align="center">
   <strong>🔮 The oracle has spoken.</strong><br/>
-  <em>Built using <a href="https://kiro.dev">Kiro</a> for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon 2026</a> — Sponsored by <a href="https://kiro.dev">Kiro</a></em>
+  <em>Built using <a href="https://kiro.dev">Kiro</a> for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon 2026</a> by <a href="https://codingagents.fyi">codingagents.fyi</a> — Sponsored by <a href="https://kiro.dev">Kiro</a></em>
 </p>
