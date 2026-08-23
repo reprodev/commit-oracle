@@ -1,4 +1,4 @@
-# Contributing to Repo Tarot Reader
+# Contributing to Commit Oracle
 
 Thanks for your interest in contributing! Here's how to get involved.
 

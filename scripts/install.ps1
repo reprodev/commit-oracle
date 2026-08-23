@@ -1,7 +1,7 @@
-# Repo Tarot Reader - Windows Installation Script
-# Run from the repo-tarot directory
+# Commit Oracle - Windows Installation Script
+# Run from the commit-oracle directory
 
-Write-Host "🔮 Installing Repo Tarot Reader..." -ForegroundColor Magenta
+Write-Host "🔮 Installing Commit Oracle..." -ForegroundColor Magenta
 Write-Host ""
 
 # Check prerequisites
@@ -74,7 +74,7 @@ if ($installResult.ok) {
 
 # Enable the app
 Write-Host "Enabling app..." -ForegroundColor Cyan
-$enableResult = Invoke-RestMethod -Uri "http://localhost:5476/api/apps/repo-tarot/enable?token=$TOKEN" `
+$enableResult = Invoke-RestMethod -Uri "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN" `
     -Method POST
 
 if ($enableResult.ok) {
@@ -85,10 +85,10 @@ if ($enableResult.ok) {
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Magenta
-Write-Host "🔮 Repo Tarot Reader installed!" -ForegroundColor Magenta
+Write-Host "🔮 Commit Oracle installed!" -ForegroundColor Magenta
 Write-Host ""
 Write-Host "Open the dashboard: http://localhost:5476" -ForegroundColor White
-Write-Host "Look for 'Tarot' in the sidebar" -ForegroundColor White
+Write-Host "Look for 'Oracle' in the sidebar" -ForegroundColor White
 Write-Host ""
 Write-Host "Try it: ask 'Read my tarot' in any chat session" -ForegroundColor White
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Magenta

@@ -1,17 +1,17 @@
 {
-  "name": "repo-tarot",
+  "name": "commit-oracle",
   "version": "1.0.0",
-  "displayName": "Repo Tarot Reader",
-  "description": "Draws a daily three-card tarot spread from your codebase — surfacing past decisions, present hotspots, and future risks through the lens of tarot archetypes.",
-  "author": "KiroCrew01",
+  "displayName": "Commit Oracle",
+  "description": "A daily code health oracle that draws three-card tarot spreads from your codebase — surfacing past decisions, present hotspots, and future risks with concrete metrics and actionable commands.",
+  "author": "reprodev",
   "agents": ["agents/tarot-reader.json"],
   "skills": ["skills/tarot-reading"],
   "ui": {
     "entry": "ui/dist/index.mjs",
     "pages": [
       {
-        "route": "/apps/repo-tarot",
-        "label": "Tarot",
+        "route": "/apps/commit-oracle",
+        "label": "Oracle",
         "icon": "Sparkles"
       }
     ]

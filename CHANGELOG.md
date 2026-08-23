@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Repo Tarot Reader will be documented here.
+All notable changes to Commit Oracle will be documented here.
 
 ## [1.0.0] - 2026-08-23
 

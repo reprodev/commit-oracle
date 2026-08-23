@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Repo Tarot Reader" width="800"/>
+  <img src="assets/banner.svg" alt="Commit Oracle" width="800"/>
 </p>
 
 <p align="center">
@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <strong>A Kiro Crew App that draws a daily three-card tarot spread from your codebase</strong><br/>
-  Surfacing past decisions, present hotspots, and future risks through the mystical lens of tarot archetypes.
+  <strong>A Kiro Crew App that draws daily code health readings from your codebase</strong><br/>
+  Surfacing past decisions, present hotspots, and future risks through tarot archetypes — grounded in real git data.
 </p>
 
 ---
 
-Instead of dry metrics, you get *The Tower* warning that your auth module is about to crumble, *The Lovers* revealing two files locked in unhealthy co-dependency, or *The Fool* stepping boldly into untested territory.
+Instead of dry metrics dashboards nobody checks, Commit Oracle delivers a daily **three-card tarot spread** with hard numbers, specific file paths, and copy-pasteable commands. *The Tower* warns your auth module's bug-fix ratio is 7x the average. *The Lovers* reveals two files with 92% coupling. *The Fool* flags untested code 4 days from production.
 
-Every reading is grounded in real git data. The mysticism is the delivery — the insight is actionable.
+The mysticism is the hook. The data is the value. The actions are what you do about it.
 
 ## Demo
 
@@ -27,51 +27,53 @@ Every reading is grounded in real git data. The mysticism is the delivery — th
 </p>
 
 ```
-🔮 Repo Tarot Reading — August 23, 2026
+🔮 Commit Oracle Reading — August 23, 2026
 The cards reveal what the commit history whispers...
+Repository: ~/projects/payment-api
+Period analysed: Jul 24 – Aug 23, 2026 (89 commits, 4 contributors)
 
 ━━━ PAST ━━━
 ⚡ The Tower — src/auth/tokenValidator.js
-This module was built hastily in Sprint 3 and has been patched
-23 times since. Its foundation cracks are showing in today's
-session timeout bugs.
-→ Guidance: The Tower falls so something stronger can rise.
-  Consider a clean rewrite before the next incident.
 
-━━━ PRESENT ━━━
-👥 The Lovers — src/api/orders.js & src/db/orderQueries.js
-These two files move as one — 12 co-changes this week. Their
-bond is tight, perhaps too tight. The line between API and
-data layer blurs.
-→ Guidance: Honor the connection, but ask: should they be
-  formally united, or do they need clearer boundaries?
+📊 Metrics:
+  • 23 commits in 30 days (team avg: 4)
+  • 8 bug-fix commits (35% bug-fix ratio)
+  • 2 reverts this week
+  • Last stable period: 47 days ago
+  • Contributors: 3 (knowledge silo risk)
 
-━━━ FUTURE ━━━
-🃏 The Fool — src/services/notifications/
-Three new files appeared this week with zero tests. The
-Fool steps boldly into the unknown. Exciting, but the cliff
-edge approaches.
-→ Guidance: The Fool's optimism is a gift. Channel it — add
-  tests before this innocent code meets production.
+🔮 Reading:
+  This module was built under Sprint 3 pressure and has been in
+  firefighting mode since. The bug-fix ratio is 7x the project
+  average. The Tower does not ask if it will fall — only when.
+
+⚡ Actions:
+  1. git log --oneline --since="30 days" -- src/auth/tokenValidator.js
+  2. npm test -- --coverage src/auth/
+  3. Extract token refresh logic (lines 45-89) into src/auth/tokenRefresh.ts
+
+📈 Trend: Recurring — Tower 3x this week, escalating
 
 ━━━ THE SPREAD SPEAKS ━━━
-Your past shortcuts in auth are catching up, your present
-energy is locked in tightly-coupled modules, and your future
-code runs unprotected. The cards urge: slow down and fortify.
+Speed without safeguards is catching up to you.
+
+🎯 Top Priority: Add tests to src/services/notifications/ before it ships.
 ```
+
+> Open `preview.html` in a browser to see the full interactive dashboard mockup with expandable past readings.
 
 ## Features
 
 | Component | What It Does |
 |-----------|-------------|
-| 🤖 Agent | Analyzes git history, file churn, co-change patterns, and contributor activity |
-| 📚 Skill | Maps 18 tarot archetypes to code situations with detailed trigger patterns |
-| ⏰ Cron | Runs a daily reading every weekday at 9 AM |
-| 📊 Dashboard | Shows current and past readings with card visuals and history |
+| 🤖 Agent | Analyses git history, file churn, co-change patterns, bug-fix ratios, and contributor activity |
+| 📚 Skill | Maps 18 tarot archetypes to code situations with per-card metrics and action templates |
+| ⏰ Cron | Daily reading (weekdays 9 AM) + deep weekly reading (Mondays) |
+| 📊 Dashboard | Card display with metrics, actions, trends, top priority, and expandable history |
 
 ## The Tarot Deck
 
-The app maps real code patterns to 18 Major Arcana cards:
+18 Major Arcana cards, each mapped to a real code situation:
 
 | Card | What It Means in Code |
 |------|----------------------|
@@ -94,10 +96,21 @@ The app maps real code patterns to 18 Major Arcana cards:
 | 🌍 The World | Completed cycle, ready for next chapter |
 | 📯 Judgement | Major decision point approaching |
 
+## Each Card Includes
+
+Every card in a reading delivers:
+
+- **📊 Metrics** — 4-5 hard numbers (commit counts, coupling %, bug-fix ratios, days since stability)
+- **🔮 Reading** — Mystical interpretation grounded in the data above
+- **⚡ Actions** — 2-3 copy-pasteable terminal commands or specific refactoring steps
+- **📈 Trend** — Is this new, recurring, escalating, or improving?
+
+Plus a **🎯 Top Priority** at the end — the single most important action for today.
+
 ## Project Structure
 
 ```
-repo-tarot/
+commit-oracle/
 ├── app.json                        ← App manifest (agents, skills, crons, UI)
 ├── agents/
 │   └── tarot-reader.json           ← Agent definition and prompt
@@ -105,60 +118,72 @@ repo-tarot/
 │   └── tarot-reading/
 │       └── SKILL.md                ← Tarot archetype mappings and reading format
 ├── ui/
+│   ├── dist/
+│   │   └── index.mjs              ← Pre-built dashboard (ready to install)
 │   ├── src/
 │   │   └── App.tsx                 ← Dashboard page component
 │   ├── vite.config.ts              ← Build config
 │   ├── tsconfig.json               ← TypeScript config
 │   └── package.json                ← UI dependencies
+├── assets/                         ← SVG artwork (banner, card spread, card back)
+├── examples/
+│   └── sample-reading.md           ← Full example reading with agent analysis
+├── scripts/
+│   ├── install.ps1                 ← Windows installer
+│   └── install.sh                  ← macOS/Linux installer
 ├── .kiro/
 │   └── steering/
-│       └── project-context.md      ← Kiro IDE steering for this project
+│       ├── project-context.md      ← Project context (always loaded)
+│       └── hackathon-requirements.md
+├── preview.html                    ← Interactive dashboard mockup (open in browser)
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── LICENSE
 └── README.md
 ```
 
 ## Prerequisites
 
 - [Kiro Crew](https://github.com/kirodotdev/KiroCrew) installed and running
-- A git repository to analyze (the app reads from whatever repo you point it at)
-- Node.js 18+ (for building the UI)
+- A git repository to analyse (the app reads from whatever repo you point it at)
 
 ## Installation
 
 ### 1. Clone this repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/repo-tarot.git
-cd repo-tarot
+git clone https://github.com/reprodev/commit-oracle.git
+cd commit-oracle
 ```
 
-### 2. Build the UI
+### 2. Install the app into Kiro Crew
 
+The UI is pre-built — no npm install required.
+
+**macOS/Linux:**
 ```bash
-cd ui
-npm install
-npm run build
-cd ..
+./scripts/install.sh
 ```
 
-### 3. Install the app into Kiro Crew
+**Windows (PowerShell):**
+```powershell
+.\scripts\install.ps1
+```
 
+**Manual install:**
 ```bash
-# Get your auth token
 TOKEN=$(kirocrew token | grep -oP 'token=\K[^&]+')
 
-# Install from local directory
 curl -s -X POST "http://localhost:5476/api/apps/install?token=$TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"source": "./repo-tarot"}' | python3 -m json.tool
+  -d '{"source": "."}'
 
-# Enable the app
-curl -s -X POST "http://localhost:5476/api/apps/repo-tarot/enable?token=$TOKEN" \
-  | python3 -m json.tool
+curl -s -X POST "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN"
 ```
 
-### 4. Verify installation
+### 3. Verify
 
-Open the Kiro Crew dashboard at `http://localhost:5476`. You should see "Tarot" in the sidebar.
+Open `http://localhost:5476` — you should see "Oracle" in the sidebar.
 
 ## Usage
 
@@ -170,63 +195,65 @@ In any Kiro Crew chat session:
 Read my tarot for ~/projects/my-app
 ```
 
-or simply:
-
 ```
-Perform a tarot reading on this repository
+Perform a code health reading on this repository
 ```
 
-### Automatic daily readings
+```
+What do the cards say about src/auth/?
+```
 
-The cron job runs every weekday at 9 AM automatically. Readings appear in the dashboard and can be delivered to connected channels (Slack, Discord, etc.).
+### Automatic readings
 
-### Windows (PowerShell)
+- **Daily** (Mon–Fri 9 AM) — standard three-card spread
+- **Weekly** (Monday 9 AM) — deep retrospective covering the full previous week
+
+Readings appear in the dashboard and deliver to connected channels (Slack, Discord, etc.).
+
+### Windows (PowerShell) manual install
 
 ```powershell
-# Get token
 $TOKEN = (kirocrew token) -replace '.*token=([^&]+).*', '$1'
 
-# Install
 Invoke-RestMethod -Uri "http://localhost:5476/api/apps/install?token=$TOKEN" `
   -Method POST -ContentType "application/json" `
-  -Body '{"source": "./repo-tarot"}'
+  -Body '{"source": "."}'
 
-# Enable
-Invoke-RestMethod -Uri "http://localhost:5476/api/apps/repo-tarot/enable?token=$TOKEN" `
+Invoke-RestMethod -Uri "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN" `
   -Method POST
 ```
 
 ## How It Works
 
-1. **Data Collection** — The agent runs git commands to gather commit history, file change frequency, co-change patterns, contributor activity, and file creation/deletion events.
+1. **Data Collection** — The agent runs 10 git commands to gather commit history, file change frequency, co-change patterns, bug-fix ratios, contributor activity, and file creation/deletion events.
 
-2. **Pattern Matching** — The skill maps observed patterns to tarot archetypes. High-churn files become "The Tower," brand-new untested code becomes "The Fool," and so on.
+2. **Pattern Matching** — The skill maps observed patterns to tarot archetypes with specific metric thresholds (e.g., >15 changes/week = The Tower).
 
 3. **Card Selection** — Three cards are drawn for Past (historical forces), Present (current energy), and Future (predicted trajectory).
 
-4. **Reading Delivery** — Each card gets a mystical interpretation grounded in real data, plus actionable guidance. The spread concludes with a connecting message.
+4. **Structured Delivery** — Each card includes hard metrics, mystical interpretation, copy-pasteable actions, and trend tracking. The spread ends with a single Top Priority.
 
 ## Built With Kiro
 
 This project was built using [Kiro IDE](https://kiro.dev) with:
 
-- **Specs** — Structured requirements and design documents driving implementation
 - **Steering** — Project context and coding standards loaded into every session
 - **Skills** — Reusable workflow knowledge for the Kiro Crew agent
+- **Collaborative authoring** — All code written in partnership with Kiro
 
-The `.kiro/` directory is included to demonstrate the spec-to-ship workflow.
+The `.kiro/` directory is included to demonstrate the workflow.
 
 ## Kiro Usage Highlights
 
-- Used Kiro's spec-driven workflow to define requirements and design before implementation
 - Steering files guided the agent on project conventions and the tarot metaphor system
 - The app itself demonstrates Kiro Crew's App Kit capabilities: agents, skills, crons, and dashboard UI
 - All code was authored collaboratively with Kiro IDE
+- Iterative development visible in commit history — brainstorm → build → polish → ship
 
 ## Card Design
 
 <p align="center">
-  <img src="assets/card-back.svg" alt="Tarot card back design" width="120"/>
+  <img src="assets/card-back.svg" alt="Oracle card back design" width="120"/>
 </p>
 
 <p align="center"><em>Every card drawn reveals what your commit history has been hiding.</em></p>
@@ -238,6 +265,6 @@ Apache License 2.0
 ---
 
 <p align="center">
-  <strong>🔮 The cards have spoken.</strong><br/>
+  <strong>🔮 The oracle has spoken.</strong><br/>
   <em>Built for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon</a> — powered by <a href="https://kiro.dev">Kiro</a></em>
 </p>

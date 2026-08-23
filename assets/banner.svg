@@ -43,7 +43,7 @@
   <text x="130" y="115" font-size="45" text-anchor="middle" filter="url(#glow)">🔮</text>
   
   <!-- Title -->
-  <text x="400" y="85" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="url(#gold)" text-anchor="middle" filter="url(#glow)">Repo Tarot Reader</text>
+  <text x="400" y="85" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="url(#gold)" text-anchor="middle" filter="url(#glow)">Commit Oracle</text>
   
   <!-- Subtitle -->
   <text x="400" y="120" font-family="Georgia, serif" font-size="16" fill="#c4b5fd" text-anchor="middle" font-style="italic">The cards reveal what the commit history whispers...</text>

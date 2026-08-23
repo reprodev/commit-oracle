@@ -42,7 +42,7 @@ export default function RepoTarotDashboard() {
 
   useEffect(() => {
     api
-      .get('/api/apps/repo-tarot/readings')
+      .get('/api/apps/commit-oracle/readings')
       .then((data: Reading[]) => setReadings(data))
       .catch(() => setReadings([]))
       .finally(() => setLoading(false))

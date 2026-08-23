@@ -1,10 +1,10 @@
 #!/bin/bash
-# Repo Tarot Reader - macOS/Linux Installation Script
-# Run from the repo-tarot directory
+# Commit Oracle - macOS/Linux Installation Script
+# Run from the commit-oracle directory
 
 set -e
 
-echo "🔮 Installing Repo Tarot Reader..."
+echo "🔮 Installing Commit Oracle..."
 echo ""
 
 # Check prerequisites
@@ -56,15 +56,15 @@ echo "✓ App installed"
 
 # Enable the app
 echo "Enabling app..."
-ENABLE_RESULT=$(curl -s -X POST "http://localhost:5476/api/apps/repo-tarot/enable?token=$TOKEN")
+ENABLE_RESULT=$(curl -s -X POST "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN")
 echo "✓ App enabled"
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "🔮 Repo Tarot Reader installed!"
+echo "🔮 Commit Oracle installed!"
 echo ""
 echo "Open the dashboard: http://localhost:5476"
-echo "Look for 'Tarot' in the sidebar"
+echo "Look for 'Oracle' in the sidebar"
 echo ""
 echo "Try it: ask 'Read my tarot' in any chat session"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

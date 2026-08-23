@@ -1,8 +1,8 @@
-# Repo Tarot Reader — Project Context
+# Commit Oracle — Project Context
 
 ## What This Is
 
-A Kiro Crew App that performs daily three-card tarot readings on a codebase. It maps real git data (commit frequency, file churn, co-changes, dead code) to tarot archetypes and delivers insights in a mystical, dramatic format while keeping guidance genuinely actionable.
+A Kiro Crew App that performs daily three-card tarot readings on a codebase. It maps real git data (commit frequency, file churn, co-changes, dead code) to tarot archetypes and delivers insights in a mystical, dramatic format with concrete metrics and actionable commands.
 
 ## Architecture
 
