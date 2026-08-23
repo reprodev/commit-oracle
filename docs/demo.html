@@ -9,13 +9,106 @@
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
+        :root {
+            font-size: 16px;
+        }
+        
         body { 
             background: #080510; 
             color: #e2e8f0; 
             font-family: 'Crimson Text', Georgia, serif;
             min-height: 100vh;
             overflow-x: hidden;
+            font-size: 1rem;
+            transition: background 0.3s, color 0.3s;
         }
+        
+        /* Light mode */
+        body.light {
+            background: #f8f6ff;
+            color: #1e1b4b;
+        }
+        body.light .starfield { display: none; }
+        body.light .header { background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.04) 0%, transparent 70%); }
+        body.light .header h1 { background: linear-gradient(135deg, #6d28d9, #b45309, #6d28d9); -webkit-background-clip: text; background-clip: text; }
+        body.light .header .subtitle { color: #6b5f8a; }
+        body.light .header .meta { color: #7c6f9b; }
+        body.light .stat-card { background: #fff; border-color: #e5e1f0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        body.light .stat-card .label { color: #6b5f8a; }
+        body.light .stat-card .value { color: #1e1b4b; }
+        body.light .stat-card.accent { border-color: #7c3aed; }
+        body.light .stat-card::before { background: linear-gradient(90deg, transparent, #c4b5fd, transparent); }
+        body.light .section-header { color: #6d28d9; }
+        body.light .section-header::after { background: linear-gradient(90deg, #e5e1f0, transparent); }
+        body.light .tarot-card { background: #fff; border-color: #e5e1f0; }
+        body.light .tarot-card:hover { border-color: #7c3aed; box-shadow: 0 8px 30px rgba(124, 58, 237, 0.12); }
+        body.light .tarot-card.past { border-top-color: #d97706; }
+        body.light .tarot-card.present { border-top-color: #2563eb; }
+        body.light .tarot-card.future { border-top-color: #16a34a; }
+        body.light .card-position { }
+        body.light .card-name { color: #1e1b4b; }
+        body.light .card-file { color: #6b5f8a; }
+        body.light .card-metrics { background: #f3f0fa; border-color: #e5e1f0; }
+        body.light .card-metrics .metrics-header { color: #6b5f8a; }
+        body.light .card-metrics li { color: #374151; }
+        body.light .card-metrics li::before { color: #7c3aed; }
+        body.light .card-metrics .highlight { color: #dc2626; }
+        body.light .card-reading { color: #374151; border-color: #e5e1f0; }
+        body.light .card-actions { background: #f0fdf4; border-color: #bbf7d0; }
+        body.light .card-actions .actions-header { color: #16a34a; }
+        body.light .card-actions li { color: #374151; }
+        body.light .card-actions code { background: #f1f5f9; color: #1d4ed8; border-color: #e2e8f0; }
+        body.light .card-trend { }
+        body.light .trend-escalating { background: rgba(220, 38, 38, 0.08); color: #dc2626; border-color: #fecaca; }
+        body.light .trend-new { background: rgba(99, 102, 241, 0.08); color: #4f46e5; border-color: #c7d2fe; }
+        body.light .trend-improving { background: rgba(22, 163, 74, 0.08); color: #16a34a; border-color: #bbf7d0; }
+        body.light .spread-message { background: #f3f0fa; border-color: #c4b5fd; }
+        body.light .spread-message::before { color: #7c3aed; }
+        body.light .spread-message .label { color: #6d28d9; }
+        body.light .spread-message .message { color: #1e1b4b; }
+        body.light .top-priority { background: #fef2f2; border-color: #fecaca; }
+        body.light .top-priority .priority-label { color: #dc2626; }
+        body.light .top-priority .priority-text { color: #7f1d1d; }
+        body.light .top-priority code { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+        body.light .reading-entry { background: #fff; border-color: #e5e1f0; }
+        body.light .reading-entry:hover { border-color: #c4b5fd; }
+        body.light .reading-entry-header:hover { background: rgba(124, 58, 237, 0.02); }
+        body.light .reading-date { color: #6d28d9; }
+        body.light .reading-names { color: #6b5f8a; }
+        body.light .reading-toggle { color: #6b5f8a; }
+        body.light .reading-entry-body { border-color: #e5e1f0; }
+        body.light .mini-card { background: #f8f6ff; border-color: #e5e1f0; }
+        body.light .mini-card .mc-position { color: #6b5f8a; }
+        body.light .mini-card .mc-name { color: #1e1b4b; }
+        body.light .mini-card .mc-file { color: #6b5f8a; }
+        body.light .mini-card .mc-reading { color: #374151; }
+        body.light .mini-card .mc-action { color: #16a34a; }
+        body.light .mini-card .mc-action code { background: #f1f5f9; color: #1d4ed8; }
+        body.light .past-priority { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        body.light .footer { border-color: #e5e1f0; color: #6b5f8a; }
+        body.light .footer a { color: #6d28d9; }
+        
+        /* Theme toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1.5rem;
+            z-index: 100;
+            background: rgba(30, 20, 50, 0.8);
+            border: 1px solid #2d2054;
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+        body.light .theme-toggle {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #e5e1f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
         
         /* Starfield background */
         .starfield {
@@ -47,43 +140,38 @@
         /* Header */
         .header {
             text-align: center;
-            margin-bottom: 3rem;
-            padding: 3rem 2rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem 2rem;
             background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
         }
         .header h1 { 
             font-family: 'Cinzel', serif;
-            font-size: 2.8rem; 
+            font-size: 2.2rem; 
             font-weight: 900;
             background: linear-gradient(135deg, #c4b5fd, #f4d03f, #c4b5fd);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 0.75rem;
-            text-shadow: 0 0 40px rgba(196, 181, 253, 0.3);
+            margin-bottom: 0.4rem;
         }
         .header .subtitle { 
-            color: #8b7fad; 
+            color: #a89fc4; 
             font-style: italic;
-            font-size: 1.1rem;
+            font-size: 1rem;
             letter-spacing: 0.02em;
         }
         .header .meta {
-            margin-top: 1rem;
+            margin-top: 0.6rem;
             font-size: 0.8rem;
-            color: #4a4560;
+            color: #6b6088;
             font-family: monospace;
             letter-spacing: 0.05em;
         }
         .header .crystal-ball {
-            font-size: 4rem;
-            display: block;
-            margin-bottom: 1rem;
-            animation: float 4s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            font-size: 2.5rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            vertical-align: middle;
         }
         
         /* Stats Row */
@@ -91,7 +179,7 @@
             display: grid; 
             grid-template-columns: repeat(4, 1fr); 
             gap: 1rem; 
-            margin-bottom: 3rem; 
+            margin-bottom: 1.5rem; 
         }
         .stat-card {
             background: linear-gradient(135deg, #130f24 0%, #1a1230 100%);
@@ -110,15 +198,15 @@
             background: linear-gradient(90deg, transparent, #7c3aed, transparent);
         }
         .stat-card.accent { border-color: #7c3aed; box-shadow: 0 0 20px rgba(124, 58, 237, 0.15); }
-        .stat-card .label { font-size: 0.7rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Cinzel', serif; }
+        .stat-card .label { font-size: 0.7rem; color: #9b8fb8; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Cinzel', serif; }
         .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #e2e8f0; margin-top: 0.3rem; font-family: 'Cinzel', serif; }
         
         /* Section Headers */
         .section-header {
             font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #c4b5fd;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
@@ -134,8 +222,8 @@
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
         }
         
         .tarot-card {
@@ -183,7 +271,7 @@
         
         .card-emoji { font-size: 3rem; margin: 0.5rem 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
         .card-name { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin-bottom: 0.25rem; }
-        .card-file { font-family: monospace; font-size: 0.75rem; color: #6b5f8a; margin-bottom: 1rem; }
+        .card-file { font-family: monospace; font-size: 0.75rem; color: #9b8fb8; margin-bottom: 1rem; }
         
         /* Metrics block */
         .card-metrics {
@@ -193,16 +281,16 @@
             padding: 0.85rem;
             margin-bottom: 1rem;
         }
-        .card-metrics .metrics-header { font-family: 'Cinzel', serif; font-size: 0.65rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .card-metrics .metrics-header { font-family: 'Cinzel', serif; font-size: 0.65rem; color: #9b8fb8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
         .card-metrics ul { list-style: none; padding: 0; }
-        .card-metrics li { font-size: 0.78rem; color: #b8b0cc; padding: 0.2rem 0; padding-left: 1rem; position: relative; }
-        .card-metrics li::before { content: "✦"; position: absolute; left: 0; color: #6366f1; font-size: 0.6rem; top: 0.35rem; }
+        .card-metrics li { font-size: 0.88rem; color: #d4cde6; padding: 0.25rem 0; padding-left: 1.2rem; position: relative; }
+        .card-metrics li::before { content: "✦"; position: absolute; left: 0; color: #6366f1; font-size: 0.7rem; top: 0.4rem; }
         .card-metrics .highlight { color: #f87171; font-weight: 600; }
         
         /* Reading */
         .card-reading {
-            font-size: 0.9rem;
-            color: #c4b8d9;
+            font-size: 1rem;
+            color: #dbd4ec;
             line-height: 1.6;
             margin-bottom: 1rem;
             padding: 0.75rem 0;
@@ -219,13 +307,13 @@
             padding: 0.85rem;
             margin-bottom: 1rem;
         }
-        .card-actions .actions-header { font-family: 'Cinzel', serif; font-size: 0.65rem; color: #4ade80; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .card-actions .actions-header { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #4ade80; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
         .card-actions ol { padding-left: 1.2rem; }
-        .card-actions li { font-size: 0.75rem; color: #b8c5d1; padding: 0.25rem 0; }
-        .card-actions code { background: #111827; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.68rem; color: #93c5fd; border: 1px solid #1e293b; }
+        .card-actions li { font-size: 0.85rem; color: #d1dbe6; padding: 0.3rem 0; }
+        .card-actions code { background: #111827; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.78rem; color: #93c5fd; border: 1px solid #1e293b; }
         
         /* Trend */
-        .card-trend { font-size: 0.72rem; padding: 0.4rem 0.75rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.3rem; }
+        .card-trend { font-size: 0.82rem; padding: 0.4rem 0.75rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.3rem; }
         .trend-escalating { background: rgba(220, 38, 38, 0.1); color: #fca5a5; border: 1px solid #7f1d1d; }
         .trend-new { background: rgba(99, 102, 241, 0.1); color: #c4b5fd; border: 1px solid #3730a3; }
         .trend-improving { background: rgba(34, 197, 94, 0.1); color: #86efac; border: 1px solid #14532d; }
@@ -248,8 +336,8 @@
             margin-bottom: 0.75rem;
             font-size: 0.7rem;
         }
-        .spread-message .label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #a78bfa; letter-spacing: 0.2em; margin-bottom: 0.75rem; }
-        .spread-message .message { font-size: 1rem; color: #e2e8f0; line-height: 1.7; }
+        .spread-message .label { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #a78bfa; letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+        .spread-message .message { font-size: 1.05rem; color: #e2e8f0; line-height: 1.7; }
         
         /* Top Priority */
         .top-priority {
@@ -268,9 +356,9 @@
             50% { border-color: #dc2626; }
         }
         .top-priority .priority-icon { font-size: 1.75rem; flex-shrink: 0; }
-        .top-priority .priority-label { font-family: 'Cinzel', serif; font-size: 0.7rem; color: #f87171; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 0.4rem; }
-        .top-priority .priority-text { font-size: 0.95rem; color: #fecaca; line-height: 1.5; }
-        .top-priority code { background: #2d1215; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.8rem; color: #fca5a5; border: 1px solid #450a0a; }
+        .top-priority .priority-label { font-family: 'Cinzel', serif; font-size: 0.8rem; color: #f87171; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 0.4rem; }
+        .top-priority .priority-text { font-size: 1rem; color: #fecaca; line-height: 1.5; }
+        .top-priority code { background: #2d1215; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.88rem; color: #fca5a5; border: 1px solid #450a0a; }
         
         /* Past Readings */
         .past-readings { margin-top: 2rem; }
@@ -295,11 +383,11 @@
         }
         .reading-entry-header:hover { background: rgba(124, 58, 237, 0.03); }
         
-        .reading-date { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #8b7fad; min-width: 120px; }
-        .reading-cards-row { font-size: 1.3rem; display: flex; gap: 0.3rem; }
-        .reading-names { font-size: 0.75rem; color: #4a4560; flex: 1; }
-        .reading-priority { font-size: 0.72rem; color: #f87171; max-width: 220px; text-align: right; }
-        .reading-toggle { color: #6b5f8a; font-size: 1.2rem; transition: transform 0.3s; }
+        .reading-date { font-family: 'Cinzel', serif; font-size: 0.9rem; color: #a89fc4; min-width: 120px; }
+        .reading-cards-row { font-size: 1.4rem; display: flex; gap: 0.3rem; }
+        .reading-names { font-size: 0.85rem; color: #8b7fad; flex: 1; }
+        .reading-priority { font-size: 0.82rem; color: #f87171; max-width: 220px; text-align: right; }
+        .reading-toggle { color: #9b8fb8; font-size: 1.2rem; transition: transform 0.3s; }
         .reading-entry.expanded .reading-toggle { transform: rotate(180deg); }
         
         .reading-entry-body {
@@ -316,13 +404,13 @@
             border-radius: 8px;
             padding: 1rem;
         }
-        .mini-card .mc-position { font-family: 'Cinzel', serif; font-size: 0.6rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; }
+        .mini-card .mc-position { font-family: 'Cinzel', serif; font-size: 0.7rem; color: #9b8fb8; text-transform: uppercase; letter-spacing: 0.1em; }
         .mini-card .mc-emoji { font-size: 1.5rem; margin: 0.3rem 0; }
-        .mini-card .mc-name { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: #e2e8f0; }
-        .mini-card .mc-file { font-family: monospace; font-size: 0.65rem; color: #4a4560; margin: 0.25rem 0; }
-        .mini-card .mc-reading { font-size: 0.75rem; color: #b8b0cc; font-style: italic; margin-top: 0.5rem; line-height: 1.4; }
-        .mini-card .mc-action { font-size: 0.7rem; color: #4ade80; margin-top: 0.5rem; }
-        .mini-card .mc-action code { background: #111827; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.6rem; color: #93c5fd; }
+        .mini-card .mc-name { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; color: #e2e8f0; }
+        .mini-card .mc-file { font-family: monospace; font-size: 0.75rem; color: #8b7fad; margin: 0.25rem 0; }
+        .mini-card .mc-reading { font-size: 0.85rem; color: #d4cde6; font-style: italic; margin-top: 0.5rem; line-height: 1.5; }
+        .mini-card .mc-action { font-size: 0.82rem; color: #4ade80; margin-top: 0.5rem; }
+        .mini-card .mc-action code { background: #111827; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.72rem; color: #93c5fd; }
         
         .past-priority {
             margin-top: 1rem;
@@ -330,7 +418,7 @@
             background: rgba(220, 38, 38, 0.05);
             border: 1px solid #450a0a;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: #fca5a5;
         }
         
@@ -348,13 +436,15 @@
     </style>
 </head>
 <body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('light') ? '🌙' : '☀️'" title="Toggle light/dark mode">☀️</button>
+    
     <!-- Starfield -->
     <div class="starfield" id="starfield"></div>
     
     <div class="container">
         <div class="header">
-            <span class="crystal-ball">🔮</span>
-            <h1>Commit Oracle</h1>
+            <h1><span class="crystal-ball">🔮</span> Commit Oracle</h1>
             <p class="subtitle">The cards reveal what the commit history whispers...</p>
             <div class="meta">Repository: ~/projects/payment-api &nbsp;·&nbsp; Period: Jul 24 – Aug 23, 2026 &nbsp;·&nbsp; 89 commits analysed</div>
         </div>
