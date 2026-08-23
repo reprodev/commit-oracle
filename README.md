@@ -1,12 +1,30 @@
-# 🔮 Repo Tarot Reader
+<p align="center">
+  <img src="assets/banner.svg" alt="Repo Tarot Reader" width="800"/>
+</p>
 
-A Kiro Crew App that draws a daily three-card tarot spread from your codebase — surfacing past decisions, present hotspots, and future risks through the mystical lens of tarot archetypes.
+<p align="center">
+  <a href="#installation"><img src="https://img.shields.io/badge/Kiro_Crew-App-7c3aed?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHRleHQgeD0iNCIgeT0iMTgiIGZvbnQtc2l6ZT0iMTYiPvCflK48L3RleHQ+PC9zdmc+" alt="Kiro Crew App"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License"/></a>
+  <a href="#the-tarot-deck"><img src="https://img.shields.io/badge/Cards-18_Major_Arcana-d4ac0d?style=for-the-badge" alt="18 Cards"/></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-1.0.0-green?style=for-the-badge" alt="Version"/></a>
+</p>
+
+<p align="center">
+  <strong>A Kiro Crew App that draws a daily three-card tarot spread from your codebase</strong><br/>
+  Surfacing past decisions, present hotspots, and future risks through the mystical lens of tarot archetypes.
+</p>
+
+---
 
 Instead of dry metrics, you get *The Tower* warning that your auth module is about to crumble, *The Lovers* revealing two files locked in unhealthy co-dependency, or *The Fool* stepping boldly into untested territory.
 
 Every reading is grounded in real git data. The mysticism is the delivery — the insight is actionable.
 
 ## Demo
+
+<p align="center">
+  <img src="assets/cards-spread.svg" alt="Sample three-card spread" width="700"/>
+</p>
 
 ```
 🔮 Repo Tarot Reading — August 23, 2026
@@ -205,6 +223,21 @@ The `.kiro/` directory is included to demonstrate the spec-to-ship workflow.
 - The app itself demonstrates Kiro Crew's App Kit capabilities: agents, skills, crons, and dashboard UI
 - All code was authored collaboratively with Kiro IDE
 
+## Card Design
+
+<p align="center">
+  <img src="assets/card-back.svg" alt="Tarot card back design" width="120"/>
+</p>
+
+<p align="center"><em>Every card drawn reveals what your commit history has been hiding.</em></p>
+
 ## License
 
 Apache License 2.0
+
+---
+
+<p align="center">
+  <strong>🔮 The cards have spoken.</strong><br/>
+  <em>Built for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon</a> — powered by <a href="https://kiro.dev">Kiro</a></em>
+</p>
