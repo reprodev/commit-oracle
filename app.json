@@ -5,7 +5,7 @@
   "description": "A daily code health oracle that draws three-card tarot spreads from your codebase — surfacing past decisions, present hotspots, and future risks with concrete metrics and actionable commands.",
   "author": "reprodev",
   "agents": ["agents/tarot-reader.json"],
-  "skills": ["skills/tarot-reading"],
+  "skills": ["skills/tarot-reading", "skills/weekly-retrospective"],
   "ui": {
     "entry": "ui/dist/index.mjs",
     "pages": [

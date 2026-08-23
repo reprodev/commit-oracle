@@ -208,3 +208,104 @@ To perform a reading, gather ALL of these:
 - **Single file repo**: Focus on the file's internal evolution across time positions
 - **No recent commits**: Draw "The Hermit" for Present — "Silence in the repository. The code meditates. Action: Run the test suite to ensure nothing has quietly broken."
 - **Very active repo (100+ commits/week)**: Focus on risk concentration — where is ONE person carrying too much load?
+
+
+## Reversed Cards
+
+In traditional tarot, cards can appear "reversed" — upside down — which shifts their meaning. In Commit Oracle, a reversed card indicates the OPPOSITE or RECOVERING state of the archetype. Draw a card reversed when the data shows the situation is improving or has inverted.
+
+### When to Draw Reversed
+
+- The signal that WOULD trigger a card is now weakening
+- A previously problematic area is stabilising
+- The pattern exists but is being actively addressed
+
+### Reversed Meanings
+
+| Card | Upright | Reversed |
+|------|---------|----------|
+| **The Tower ↕** | Collapse imminent | Recovery after collapse — churn dropping, fixes holding, stability returning |
+| **The Fool ↕** | Reckless new code | Wisdom gained — tests being added, caution replacing rush |
+| **Strength ↕** | Battle-tested stability | Complacency — stable code that's now stale, needs modernising |
+| **Death ↕** | Deprecation in progress | Resurrection — old code being revived, migration reversed |
+| **The Hermit ↕** | Abandoned code | Rediscovery — someone returned to maintain it, fresh commits appearing |
+| **The Lovers ↕** | Tight coupling | Healthy separation — files being decoupled, interfaces emerging |
+| **Wheel of Fortune ↕** | Flaky/unpredictable | Stabilising — CI pass rate improving, inconsistencies being fixed |
+| **The Magician ↕** | Critical small utility | Fragmentation — utility being split or duplicated across modules |
+| **The Star ↕** | Clean aspirational code | Tarnished — quality declining, tech debt creeping into previously clean module |
+| **Temperance ↕** | Balanced refactor | Stalled refactor — incremental progress has stopped, half-done state |
+| **The High Priestess ↕** | Hidden complexity | Revealed — documentation added, complexity surfaced and made visible |
+| **The Emperor ↕** | Structural backbone | Crumbling authority — config growing contradictory, no longer coherent |
+| **The Chariot ↕** | Racing toward completion | Stalled sprint — velocity dropping, branch going quiet |
+| **Justice ↕** | Quality enforcement | Bypassed standards — linting disabled, reviews skipped, shortcuts taken |
+| **The Moon ↕** | Hidden bugs | Exposed truth — bugs found and acknowledged, fixes underway |
+| **The Sun ↕** | Recent success | Premature celebration — shipped but issues emerging post-deploy |
+| **The World ↕** | Completed cycle | Incomplete closure — release tag exists but loose ends remain |
+| **Judgement ↕** | Decision approaching | Decision avoided — competing branches both growing, no resolution |
+
+### Reversed Format
+
+When drawing a reversed card, present it as:
+
+```
+━━━ [POSITION] ━━━
+[emoji] [Card Name] (Reversed) — [file or module path]
+
+📊 Metrics:
+  • [metrics showing the IMPROVING or INVERTED trend]
+
+🔮 Reading:
+  [Interpretation acknowledging the reversal — "What was once X is now becoming Y"]
+
+⚡ Actions:
+  [Actions that support the positive trend OR address the inversion]
+
+📈 Trend: [Improving/Inverting — cite previous readings where this was upright]
+```
+
+## Card Synergies
+
+When certain cards appear together in a spread, their combination carries additional meaning. Note these synergies in the spread message.
+
+### Dangerous Combinations
+
+| Combo | Cards | Meaning |
+|-------|-------|---------|
+| **The Perfect Storm** | Tower + Chariot | You're racing at full speed toward a collapse. The velocity makes the crash worse. |
+| **The Blind Sprint** | Fool + Chariot | New untested code is being shipped at high velocity. No safety net, no brakes. |
+| **The Silent Killer** | Moon + Hermit | A deceptive module that nobody touches — bugs hiding in abandoned code. |
+| **The Debt Spiral** | Tower + Emperor | Your core architecture is crumbling. Everything downstream is affected. |
+| **The Bus Factor** | Magician + Hermit | A critical utility that only one person understands, and they've stopped contributing. |
+
+### Positive Combinations
+
+| Combo | Cards | Meaning |
+|-------|-------|---------|
+| **The Golden Path** | Star + Sun | Clean code recently shipped successfully. Momentum and quality aligned. |
+| **The Healing** | Temperance + Star | A refactor is producing clean, aspirational code. Keep going. |
+| **The Fortress** | Strength + Emperor | Battle-tested code at the architectural core. This is your foundation. |
+| **The Fresh Start** | Death + Fool | Old code being replaced by new approaches. Necessary evolution. |
+| **The Alignment** | World + Sun | A completed cycle with successful deployment. Celebrate and plan the next chapter. |
+
+### Tension Combinations
+
+| Combo | Cards | Meaning |
+|-------|-------|---------|
+| **The Crossroads** | Judgement + Lovers | A decision must be made about tightly-coupled components. Split or unite? |
+| **The Gamble** | Wheel of Fortune + Fool | Unpredictable area getting new experimental code. High risk, unknown reward. |
+| **The Power Struggle** | Emperor + Chariot | Core architecture being changed at sprint speed. Stability vs velocity. |
+| **The Hidden Cost** | High Priestess + Tower | Simple-looking code hiding complexity that's about to break. |
+| **The Inheritance** | Emperor + Death | The architectural backbone is being deprecated. What replaces the throne? |
+
+### How to Use Synergies
+
+After presenting all three cards, check if any pair (or all three) forms a named combination. If so, reference it in the spread message:
+
+```
+━━━ THE SPREAD SPEAKS ━━━
+The Tower and The Chariot form "The Perfect Storm" — you are racing toward
+collapse at full velocity. [Connect to the third card.] Slow the Chariot
+before the Tower falls.
+
+🎯 Top Priority: [Informed by the most dangerous synergy]
+```
