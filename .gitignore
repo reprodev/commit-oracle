@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuild with: cd ui && npm run build)
+ui/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log

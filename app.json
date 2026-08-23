@@ -1,0 +1,33 @@
+{
+  "name": "repo-tarot",
+  "version": "1.0.0",
+  "displayName": "Repo Tarot Reader",
+  "description": "Draws a daily three-card tarot spread from your codebase — surfacing past decisions, present hotspots, and future risks through the lens of tarot archetypes.",
+  "author": "KiroCrew01",
+  "agents": ["agents/tarot-reader.json"],
+  "skills": ["skills/tarot-reading"],
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/repo-tarot",
+        "label": "Tarot",
+        "icon": "Sparkles"
+      }
+    ]
+  },
+  "crons": [
+    {
+      "name": "daily-reading",
+      "cron_expr": "0 9 * * 1-5",
+      "message": "Perform a three-card tarot reading on my active repository. Analyze git history, file change patterns, and code health to draw Past, Present, and Future cards. Focus on the last 7 days of activity for Present, and use 30-day history for Past.",
+      "agent": "tarot-reader"
+    },
+    {
+      "name": "weekly-deep-reading",
+      "cron_expr": "0 9 * * 1",
+      "message": "Perform a deep weekly tarot reading. This is the Monday spread — look back at the full previous week. Analyze all commits from the last 7 days, identify the week's dominant theme, and give a reading that sets the tone for the week ahead. Be more detailed than the daily reading.",
+      "agent": "tarot-reader"
+    }
+  ]
+}
