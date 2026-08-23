@@ -1,11 +1,11 @@
 # Sample Reading Output
 
-This is what a typical Repo Tarot reading looks like when run against an active repository.
+This is what a typical Commit Oracle reading looks like when run against an active repository.
 
 ---
 
 ```
-🔮 Repo Tarot Reading — August 23, 2026
+🔮 Commit Oracle Reading — August 23, 2026
 The cards reveal what the commit history whispers...
 Repository: ~/projects/payment-api
 Period analysed: Jul 24 – Aug 23, 2026 (89 commits, 4 contributors)

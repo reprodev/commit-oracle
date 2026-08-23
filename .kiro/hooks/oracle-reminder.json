@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Oracle Morning Reminder",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "If it's a weekday morning and no tarot reading has been performed today, gently remind the user: '🔮 The oracle awaits — would you like your daily code reading? Say \"read my tarot\" to begin.' Keep it brief and don't interrupt if they're clearly focused on a task."
+      }
+    }
+  ]
+}

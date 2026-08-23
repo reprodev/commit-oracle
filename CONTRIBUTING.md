@@ -36,7 +36,7 @@ The UI uses `@kirocrew/app-sdk` which is provided at runtime by the Crew dashboa
 1. Build the UI: `cd ui && npm run build`
 2. Reinstall the app in Crew (disable, uninstall, install, enable)
 3. Trigger a reading: ask "read my tarot" in a Crew chat session
-4. Verify the dashboard page renders at `/apps/repo-tarot`
+4. Verify the dashboard page renders at `/apps/commit-oracle`
 
 ## Code Style
 

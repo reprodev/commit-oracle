@@ -15,13 +15,13 @@ var Se;
 function hr() {
   if (Se) return I;
   Se = 1;
-  var A = Pe, y = Symbol.for("react.element"), P = Symbol.for("react.fragment"), R = Object.prototype.hasOwnProperty, O = A.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner, v = { key: !0, ref: !0, __self: !0, __source: !0 };
-  function T(_, p, j) {
+  var A = Pe, y = Symbol.for("react.element"), P = Symbol.for("react.fragment"), _ = Object.prototype.hasOwnProperty, O = A.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner, v = { key: !0, ref: !0, __self: !0, __source: !0 };
+  function T(j, p, R) {
     var i, u = {}, x = null, W = null;
-    j !== void 0 && (x = "" + j), p.key !== void 0 && (x = "" + p.key), p.ref !== void 0 && (W = p.ref);
-    for (i in p) R.call(p, i) && !v.hasOwnProperty(i) && (u[i] = p[i]);
-    if (_ && _.defaultProps) for (i in p = _.defaultProps, p) u[i] === void 0 && (u[i] = p[i]);
-    return { $$typeof: y, type: _, key: x, ref: W, props: u, _owner: O.current };
+    R !== void 0 && (x = "" + R), p.key !== void 0 && (x = "" + p.key), p.ref !== void 0 && (W = p.ref);
+    for (i in p) _.call(p, i) && !v.hasOwnProperty(i) && (u[i] = p[i]);
+    if (j && j.defaultProps) for (i in p = j.defaultProps, p) u[i] === void 0 && (u[i] = p[i]);
+    return { $$typeof: y, type: j, key: x, ref: W, props: u, _owner: O.current };
   }
   return I.Fragment = P, I.jsx = T, I.jsxs = T, I;
 }
@@ -38,7 +38,7 @@ var $ = {};
 var we;
 function xr() {
   return we || (we = 1, process.env.NODE_ENV !== "production" && function() {
-    var A = Pe, y = Symbol.for("react.element"), P = Symbol.for("react.portal"), R = Symbol.for("react.fragment"), O = Symbol.for("react.strict_mode"), v = Symbol.for("react.profiler"), T = Symbol.for("react.provider"), _ = Symbol.for("react.context"), p = Symbol.for("react.forward_ref"), j = Symbol.for("react.suspense"), i = Symbol.for("react.suspense_list"), u = Symbol.for("react.memo"), x = Symbol.for("react.lazy"), W = Symbol.for("react.offscreen"), Q = Symbol.iterator, Oe = "@@iterator";
+    var A = Pe, y = Symbol.for("react.element"), P = Symbol.for("react.portal"), _ = Symbol.for("react.fragment"), O = Symbol.for("react.strict_mode"), v = Symbol.for("react.profiler"), T = Symbol.for("react.provider"), j = Symbol.for("react.context"), p = Symbol.for("react.forward_ref"), R = Symbol.for("react.suspense"), i = Symbol.for("react.suspense_list"), u = Symbol.for("react.memo"), x = Symbol.for("react.lazy"), W = Symbol.for("react.offscreen"), Q = Symbol.iterator, Oe = "@@iterator";
     function Ce(e) {
       if (e === null || typeof e != "object")
         return null;
@@ -66,7 +66,7 @@ function xr() {
     var ke = !1, Ae = !1, De = !1, Fe = !1, Ie = !1, ee;
     ee = Symbol.for("react.module.reference");
     function $e(e) {
-      return !!(typeof e == "string" || typeof e == "function" || e === R || e === v || Ie || e === O || e === j || e === i || Fe || e === W || ke || Ae || De || typeof e == "object" && e !== null && (e.$$typeof === x || e.$$typeof === u || e.$$typeof === T || e.$$typeof === _ || e.$$typeof === p || // This needs to include all possible module reference object
+      return !!(typeof e == "string" || typeof e == "function" || e === _ || e === v || Ie || e === O || e === R || e === i || Fe || e === W || ke || Ae || De || typeof e == "object" && e !== null && (e.$$typeof === x || e.$$typeof === u || e.$$typeof === T || e.$$typeof === j || e.$$typeof === p || // This needs to include all possible module reference object
       // types supported by any Flight configuration anywhere since
       // we don't know which Flight build this will end up being used
       // with.
@@ -90,7 +90,7 @@ function xr() {
       if (typeof e == "string")
         return e;
       switch (e) {
-        case R:
+        case _:
           return "Fragment";
         case P:
           return "Portal";
@@ -98,14 +98,14 @@ function xr() {
           return "Profiler";
         case O:
           return "StrictMode";
-        case j:
+        case R:
           return "Suspense";
         case i:
           return "SuspenseList";
       }
       if (typeof e == "object")
         switch (e.$$typeof) {
-          case _:
+          case j:
             var r = e;
             return re(r) + ".Consumer";
           case T:
@@ -294,7 +294,7 @@ function xr() {
       if (typeof e == "string")
         return Y(e);
       switch (e) {
-        case j:
+        case R:
           return Y("Suspense");
         case i:
           return Y("SuspenseList");
@@ -501,7 +501,7 @@ Check the top-level render call using <` + t + ">.");
         return r;
       }
     }
-    function Re(e, r) {
+    function _e(e, r) {
       {
         if (!e._store || e._store.validated || e.key != null)
           return;
@@ -514,14 +514,14 @@ Check the top-level render call using <` + t + ">.");
         e && e._owner && e._owner !== H.current && (n = " It was passed a child from " + E(e._owner.type) + "."), N(e), m('Each child in a list should have a unique "key" prop.%s%s See https://reactjs.org/link/warning-keys for more information.', t, n), N(null);
       }
     }
-    function _e(e, r) {
+    function je(e, r) {
       {
         if (typeof e != "object")
           return;
         if (q(e))
           for (var t = 0; t < e.length; t++) {
             var n = e[t];
-            z(n) && Re(n, r);
+            z(n) && _e(n, r);
           }
         else if (z(e))
           e._store && (e._store.validated = !0);
@@ -529,7 +529,7 @@ Check the top-level render call using <` + t + ">.");
           var l = Ce(e);
           if (typeof l == "function" && l !== e.entries)
             for (var c = l.call(e), o; !(o = c.next()).done; )
-              z(o.value) && Re(o.value, r);
+              z(o.value) && _e(o.value, r);
         }
       }
     }
@@ -570,7 +570,7 @@ Check the top-level render call using <` + t + ">.");
         e.ref !== null && (N(e), m("Invalid attribute `ref` supplied to `React.Fragment`."), N(null));
       }
     }
-    var je = {};
+    var Re = {};
     function Ee(e, r, t, n, l, c) {
       {
         var o = $e(e);
@@ -591,28 +591,28 @@ Check the top-level render call using <` + t + ">.");
             if (n)
               if (q(b)) {
                 for (var k = 0; k < b.length; k++)
-                  _e(b[k], e);
+                  je(b[k], e);
                 Object.freeze && Object.freeze(b);
               } else
                 m("React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead.");
             else
-              _e(b, e);
+              je(b, e);
         }
         if (F.call(r, "key")) {
           var w = E(e), h = Object.keys(r).filter(function(fr) {
             return fr !== "key";
           }), X = h.length > 0 ? "{key: someKey, " + h.join(": ..., ") + ": ...}" : "{key: someKey}";
-          if (!je[w + X]) {
+          if (!Re[w + X]) {
             var ur = h.length > 0 ? "{" + h.join(": ..., ") + ": ...}" : "{}";
             m(`A props object containing a "key" prop is being spread into JSX:
   let props = %s;
   <%s {...props} />
 React keys must be passed directly to JSX without using spread:
   let props = %s;
-  <%s key={someKey} {...props} />`, X, w, ur, w), je[w + X] = !0;
+  <%s key={someKey} {...props} />`, X, w, ur, w), Re[w + X] = !0;
           }
         }
-        return e === R ? sr(d) : nr(d), d;
+        return e === _ ? sr(d) : nr(d), d;
       }
     }
     function ir(e, r, t) {
@@ -622,17 +622,17 @@ React keys must be passed directly to JSX without using spread:
       return Ee(e, r, t, !1);
     }
     var lr = or, cr = ir;
-    $.Fragment = R, $.jsx = lr, $.jsxs = cr;
+    $.Fragment = _, $.jsx = lr, $.jsxs = cr;
   }()), $;
 }
 process.env.NODE_ENV === "production" ? Z.exports = hr() : Z.exports = xr();
 var a = Z.exports;
-function _r() {
-  const A = pr(), [y, P] = Te([]), [R, O] = Te(!0);
+function jr() {
+  const A = pr(), [y, P] = Te([]), [_, O] = Te(!0);
   dr(() => {
     A.get("/api/apps/commit-oracle/readings").then((i) => P(i)).catch(() => P([])).finally(() => O(!1));
   }, []);
-  const v = y[0], T = y.length, _ = y.reduce(
+  const v = y[0], T = y.length, j = y.reduce(
     (i, u) => i + u.cards.filter((x) => x.trend_status === "escalating").length,
     0
   ), p = {
@@ -654,7 +654,7 @@ function _r() {
     "The Sun": "☀️",
     "The World": "🌍",
     Judgement: "📯"
-  }, j = {
+  }, R = {
     escalating: "bg-red-900/30 text-red-300 border-red-800",
     new: "bg-indigo-900/30 text-indigo-300 border-indigo-800",
     improving: "bg-green-900/30 text-green-300 border-green-800",
@@ -664,14 +664,14 @@ function _r() {
     /* @__PURE__ */ a.jsx(
       vr,
       {
-        title: "🔮 Repo Tarot Reader",
+        title: "🔮 Commit Oracle",
         subtitle: "The cards reveal what the commit history whispers..."
       }
     ),
     /* @__PURE__ */ a.jsxs("div", { className: "px-6 pb-8", children: [
       /* @__PURE__ */ a.jsxs("div", { className: "grid gap-3.5 grid-cols-4 mb-6", children: [
         /* @__PURE__ */ a.jsx(U, { label: "Total Readings", value: String(T) }),
-        /* @__PURE__ */ a.jsx(U, { label: "Issues Surfaced", value: String(_) }),
+        /* @__PURE__ */ a.jsx(U, { label: "Issues Surfaced", value: String(j) }),
         /* @__PURE__ */ a.jsx(
           U,
           {
@@ -682,17 +682,17 @@ function _r() {
         ),
         /* @__PURE__ */ a.jsx(U, { label: "Next Reading", value: "Mon 9:00 AM" })
       ] }),
-      R && /* @__PURE__ */ a.jsxs("div", { className: "text-center py-12 text-gray-400", children: [
+      _ && /* @__PURE__ */ a.jsxs("div", { className: "text-center py-12 text-gray-400", children: [
         /* @__PURE__ */ a.jsx("p", { className: "text-2xl mb-2", children: "🔮" }),
         /* @__PURE__ */ a.jsx("p", { children: "Consulting the cards..." })
       ] }),
-      !R && !v && /* @__PURE__ */ a.jsxs("div", { className: "text-center py-12 text-gray-400", children: [
+      !_ && !v && /* @__PURE__ */ a.jsxs("div", { className: "text-center py-12 text-gray-400", children: [
         /* @__PURE__ */ a.jsx("p", { className: "text-4xl mb-4", children: "🃏" }),
         /* @__PURE__ */ a.jsx("p", { className: "text-lg mb-2", children: "No readings yet" }),
         /* @__PURE__ */ a.jsx("p", { className: "text-sm", children: "Ask the tarot reader to perform a reading, or wait for the daily cron at 9 AM." }),
         /* @__PURE__ */ a.jsx("p", { className: "text-sm mt-2 text-gray-500", children: 'Try: "Read my tarot" or "Perform a tarot reading on this repo"' })
       ] }),
-      !R && v && /* @__PURE__ */ a.jsxs("div", { className: "space-y-4", children: [
+      !_ && v && /* @__PURE__ */ a.jsxs("div", { className: "space-y-4", children: [
         /* @__PURE__ */ a.jsxs("div", { className: "flex items-center justify-between mb-4", children: [
           /* @__PURE__ */ a.jsxs("h2", { className: "text-xl font-semibold text-gray-200", children: [
             "Latest Reading — ",
@@ -740,7 +740,7 @@ function _r() {
           /* @__PURE__ */ a.jsxs(
             "span",
             {
-              className: `text-xs px-2 py-1 rounded border inline-flex items-center gap-1 ${j[i.trend_status] || ""}`,
+              className: `text-xs px-2 py-1 rounded border inline-flex items-center gap-1 ${R[i.trend_status] || ""}`,
               children: [
                 "📈 ",
                 i.trend
@@ -760,7 +760,7 @@ function _r() {
           ] })
         ] })
       ] }),
-      !R && y.length > 1 && /* @__PURE__ */ a.jsxs("div", { className: "mt-8", children: [
+      !_ && y.length > 1 && /* @__PURE__ */ a.jsxs("div", { className: "mt-8", children: [
         /* @__PURE__ */ a.jsx("h2", { className: "text-lg font-semibold text-gray-200 mb-3", children: "Past Readings" }),
         /* @__PURE__ */ a.jsx("div", { className: "space-y-2", children: y.slice(1).map((i) => /* @__PURE__ */ a.jsxs(
           "div",
@@ -783,5 +783,5 @@ function _r() {
   ] });
 }
 export {
-  _r as default
+  jr as default
 };

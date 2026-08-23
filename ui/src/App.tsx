@@ -86,7 +86,7 @@ export default function RepoTarotDashboard() {
   return (
     <>
       <PageHeader
-        title="🔮 Repo Tarot Reader"
+        title="🔮 Commit Oracle"
         subtitle="The cards reveal what the commit history whispers..."
       />
 
