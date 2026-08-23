@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="#installation"><img src="https://img.shields.io/badge/Kiro_Crew-App-7c3aed?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHRleHQgeD0iNCIgeT0iMTgiIGZvbnQtc2l6ZT0iMTYiPvCflK48L3RleHQ+PC9zdmc+" alt="Kiro Crew App"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"/></a>
   <a href="#the-tarot-deck"><img src="https://img.shields.io/badge/Cards-18_Major_Arcana-d4ac0d?style=for-the-badge" alt="18 Cards"/></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-1.0.0-green?style=for-the-badge" alt="Version"/></a>
 </p>
@@ -261,7 +261,7 @@ The `.kiro/` directory is included to demonstrate the workflow.
 
 ## License
 
-Apache License 2.0
+MIT License
 
 ---
 
