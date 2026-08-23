@@ -60,7 +60,7 @@ Speed without safeguards is catching up to you.
 🎯 Top Priority: Add tests to src/services/notifications/ before it ships.
 ```
 
-> Open `preview.html` in a browser to see the full interactive dashboard mockup with expandable past readings.
+> Open `docs/demo.html` in a browser to see the full interactive dashboard mockup with expandable past readings.
 
 ## Features
 
@@ -135,7 +135,8 @@ commit-oracle/
 │   └── steering/
 │       ├── project-context.md      ← Project context (always loaded)
 │       └── hackathon-requirements.md
-├── preview.html                    ← Interactive dashboard mockup (open in browser)
+├── docs/
+│   └── demo.html                   ← Interactive dashboard mockup (open in browser)
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── LICENSE
