@@ -3,250 +3,671 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repo Tarot Reader - Preview</title>
+    <title>🔮 Repo Tarot Reader</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body { 
-            background: #0f0a1a; 
+            background: #080510; 
             color: #e2e8f0; 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Crimson Text', Georgia, serif;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Starfield background */
+        .starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
             padding: 2rem;
         }
         
+        /* Header */
         .header {
             text-align: center;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border-bottom: 1px solid #2d2054;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
         }
-        .header h1 { font-size: 2rem; color: #c4b5fd; margin-bottom: 0.5rem; }
-        .header p { color: #8b7fad; font-style: italic; font-family: Georgia, serif; }
-        .header .meta { margin-top: 0.75rem; font-size: 0.8rem; color: #6b7280; font-family: monospace; }
+        .header h1 { 
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem; 
+            font-weight: 900;
+            background: linear-gradient(135deg, #c4b5fd, #f4d03f, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 0 40px rgba(196, 181, 253, 0.3);
+        }
+        .header .subtitle { 
+            color: #8b7fad; 
+            font-style: italic;
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+        }
+        .header .meta {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #4a4560;
+            font-family: monospace;
+            letter-spacing: 0.05em;
+        }
+        .header .crystal-ball {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
         
-        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
-        .stat-card { background: #1a1230; border: 1px solid #2d2054; border-radius: 8px; padding: 1rem; text-align: center; }
-        .stat-card.accent { border-color: #7c3aed; }
-        .stat-card .label { font-size: 0.75rem; color: #8b7fad; text-transform: uppercase; }
-        .stat-card .value { font-size: 1.5rem; font-weight: bold; color: #e2e8f0; margin-top: 0.25rem; }
+        /* Stats Row */
+        .stats { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 1rem; 
+            margin-bottom: 3rem; 
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #130f24 0%, #1a1230 100%);
+            border: 1px solid #2d2054;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+        }
+        .stat-card.accent { border-color: #7c3aed; box-shadow: 0 0 20px rgba(124, 58, 237, 0.15); }
+        .stat-card .label { font-size: 0.7rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Cinzel', serif; }
+        .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #e2e8f0; margin-top: 0.3rem; font-family: 'Cinzel', serif; }
         
-        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
-        .tarot-card { background: #1a1230; border: 1px solid #2d2054; border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s; }
-        .tarot-card:hover { transform: translateY(-4px); border-color: #7c3aed; }
+        /* Section Headers */
+        .section-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #c4b5fd;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #2d2054, transparent);
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .tarot-card {
+            background: linear-gradient(180deg, #130f24 0%, #0f0a1a 100%);
+            border: 1px solid #2d2054;
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .tarot-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .tarot-card:hover {
+            transform: translateY(-6px);
+            border-color: #7c3aed;
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+        }
         .tarot-card.past { border-top: 3px solid #d97706; }
+        .tarot-card.past:hover { box-shadow: 0 12px 40px rgba(217, 119, 6, 0.15); }
         .tarot-card.present { border-top: 3px solid #3b82f6; }
+        .tarot-card.present:hover { box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15); }
         .tarot-card.future { border-top: 3px solid #22c55e; }
+        .tarot-card.future:hover { box-shadow: 0 12px 40px rgba(34, 197, 94, 0.15); }
         
-        .card-position { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.2rem 0.6rem; border-radius: 4px; display: inline-block; margin-bottom: 0.75rem; }
+        .card-position {
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
         .past .card-position { background: #431407; color: #fbbf24; }
         .present .card-position { background: #0c1929; color: #93c5fd; }
         .future .card-position { background: #052e16; color: #86efac; }
         
-        .card-emoji { font-size: 2.5rem; margin: 0.5rem 0; }
-        .card-name { font-size: 1.2rem; font-weight: bold; color: #f1f5f9; margin-bottom: 0.25rem; }
-        .card-file { font-family: monospace; font-size: 0.8rem; color: #8b7fad; margin-bottom: 0.75rem; }
+        .card-emoji { font-size: 3rem; margin: 0.5rem 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+        .card-name { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin-bottom: 0.25rem; }
+        .card-file { font-family: monospace; font-size: 0.75rem; color: #6b5f8a; margin-bottom: 1rem; }
         
-        .card-metrics { background: #0f0a1a; border: 1px solid #2d2054; border-radius: 6px; padding: 0.75rem; margin-bottom: 0.75rem; font-size: 0.78rem; }
-        .card-metrics .metrics-header { font-size: 0.7rem; color: #8b7fad; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+        /* Metrics block */
+        .card-metrics {
+            background: rgba(15, 10, 26, 0.8);
+            border: 1px solid #1e1740;
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .card-metrics .metrics-header { font-family: 'Cinzel', serif; font-size: 0.65rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
         .card-metrics ul { list-style: none; padding: 0; }
-        .card-metrics li { color: #cbd5e1; padding: 0.15rem 0; padding-left: 1rem; position: relative; }
-        .card-metrics li::before { content: "\2022"; position: absolute; left: 0; color: #6366f1; }
+        .card-metrics li { font-size: 0.78rem; color: #b8b0cc; padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+        .card-metrics li::before { content: "✦"; position: absolute; left: 0; color: #6366f1; font-size: 0.6rem; top: 0.35rem; }
         .card-metrics .highlight { color: #f87171; font-weight: 600; }
         
-        .card-reading { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 0.75rem; padding: 0.5rem 0; font-style: italic; font-family: Georgia, serif; }
+        /* Reading */
+        .card-reading {
+            font-size: 0.9rem;
+            color: #c4b8d9;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            padding: 0.75rem 0;
+            border-top: 1px solid #1e1740;
+            border-bottom: 1px solid #1e1740;
+            font-style: italic;
+        }
         
-        .card-actions { background: #0d1117; border: 1px solid #1f3a2d; border-radius: 6px; padding: 0.75rem; margin-bottom: 0.75rem; }
-        .card-actions .actions-header { font-size: 0.7rem; color: #4ade80; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
-        .card-actions ol { padding-left: 1.2rem; font-size: 0.75rem; }
-        .card-actions li { color: #d1d5db; padding: 0.2rem 0; }
-        .card-actions code { background: #1a2332; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.7rem; color: #93c5fd; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+        /* Actions */
+        .card-actions {
+            background: rgba(13, 17, 23, 0.6);
+            border: 1px solid #1a3320;
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .card-actions .actions-header { font-family: 'Cinzel', serif; font-size: 0.65rem; color: #4ade80; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .card-actions ol { padding-left: 1.2rem; }
+        .card-actions li { font-size: 0.75rem; color: #b8c5d1; padding: 0.25rem 0; }
+        .card-actions code { background: #111827; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.68rem; color: #93c5fd; border: 1px solid #1e293b; }
         
-        .card-trend { font-size: 0.75rem; padding: 0.4rem 0.6rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem; }
-        .trend-escalating { background: #2d1215; color: #fca5a5; }
-        .trend-new { background: #1a1530; color: #c4b5fd; }
-        .trend-improving { background: #0d2818; color: #86efac; }
+        /* Trend */
+        .card-trend { font-size: 0.72rem; padding: 0.4rem 0.75rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.3rem; }
+        .trend-escalating { background: rgba(220, 38, 38, 0.1); color: #fca5a5; border: 1px solid #7f1d1d; }
+        .trend-new { background: rgba(99, 102, 241, 0.1); color: #c4b5fd; border: 1px solid #3730a3; }
+        .trend-improving { background: rgba(34, 197, 94, 0.1); color: #86efac; border: 1px solid #14532d; }
         
-        .spread-message { background: #1a1230; border: 1px solid #7c3aed; border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1rem; }
-        .spread-message .label { font-size: 0.8rem; color: #a78bfa; letter-spacing: 0.15em; margin-bottom: 0.5rem; }
-        .spread-message .message { font-family: Georgia, serif; font-style: italic; color: #e2e8f0; line-height: 1.6; }
+        /* Spread Message */
+        .spread-message {
+            background: linear-gradient(135deg, #13082b 0%, #1a0f35 100%);
+            border: 1px solid #4c1d95;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .spread-message::before {
+            content: '✦ ✦ ✦';
+            display: block;
+            color: #7c3aed;
+            letter-spacing: 1em;
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+        }
+        .spread-message .label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #a78bfa; letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+        .spread-message .message { font-size: 1rem; color: #e2e8f0; line-height: 1.7; }
         
-        .top-priority { background: #1a0d0d; border: 1px solid #dc2626; border-radius: 8px; padding: 1.25rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 0.75rem; }
-        .top-priority .priority-icon { font-size: 1.5rem; flex-shrink: 0; }
-        .top-priority .priority-content { flex: 1; }
-        .top-priority .priority-label { font-size: 0.7rem; color: #f87171; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.3rem; }
-        .top-priority .priority-text { font-size: 0.9rem; color: #fecaca; line-height: 1.4; }
-        .top-priority code { background: #2d1215; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.8rem; color: #fca5a5; }
+        /* Top Priority */
+        .top-priority {
+            background: linear-gradient(135deg, #1a0a0a 0%, #200d0d 100%);
+            border: 1px solid #991b1b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            animation: pulse-border 3s ease-in-out infinite;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: #991b1b; }
+            50% { border-color: #dc2626; }
+        }
+        .top-priority .priority-icon { font-size: 1.75rem; flex-shrink: 0; }
+        .top-priority .priority-label { font-family: 'Cinzel', serif; font-size: 0.7rem; color: #f87171; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 0.4rem; }
+        .top-priority .priority-text { font-size: 0.95rem; color: #fecaca; line-height: 1.5; }
+        .top-priority code { background: #2d1215; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.8rem; color: #fca5a5; border: 1px solid #450a0a; }
         
-        .history { margin-top: 2rem; }
-        .history h2 { color: #c4b5fd; margin-bottom: 1rem; font-size: 1.1rem; }
-        .history-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #1a1230; border: 1px solid #2d2054; border-radius: 6px; margin-bottom: 0.5rem; }
-        .history-date { font-size: 0.85rem; color: #8b7fad; min-width: 100px; }
-        .history-cards { font-size: 1.2rem; }
-        .history-names { font-size: 0.75rem; color: #6b7280; }
-        .history-priority { font-size: 0.7rem; color: #f87171; margin-left: auto; max-width: 200px; text-align: right; }
+        /* Past Readings */
+        .past-readings { margin-top: 2rem; }
         
-        .footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #2d2054; color: #6b7280; font-size: 0.8rem; }
+        .reading-entry {
+            background: linear-gradient(135deg, #130f24 0%, #0f0a1a 100%);
+            border: 1px solid #2d2054;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .reading-entry:hover { border-color: #4c1d95; }
+        
+        .reading-entry-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .reading-entry-header:hover { background: rgba(124, 58, 237, 0.03); }
+        
+        .reading-date { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #8b7fad; min-width: 120px; }
+        .reading-cards-row { font-size: 1.3rem; display: flex; gap: 0.3rem; }
+        .reading-names { font-size: 0.75rem; color: #4a4560; flex: 1; }
+        .reading-priority { font-size: 0.72rem; color: #f87171; max-width: 220px; text-align: right; }
+        .reading-toggle { color: #6b5f8a; font-size: 1.2rem; transition: transform 0.3s; }
+        .reading-entry.expanded .reading-toggle { transform: rotate(180deg); }
+        
+        .reading-entry-body {
+            display: none;
+            padding: 0 1.5rem 1.5rem;
+            border-top: 1px solid #1e1740;
+        }
+        .reading-entry.expanded .reading-entry-body { display: block; }
+        
+        .mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+        .mini-card {
+            background: rgba(15, 10, 26, 0.6);
+            border: 1px solid #1e1740;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .mini-card .mc-position { font-family: 'Cinzel', serif; font-size: 0.6rem; color: #6b5f8a; text-transform: uppercase; letter-spacing: 0.1em; }
+        .mini-card .mc-emoji { font-size: 1.5rem; margin: 0.3rem 0; }
+        .mini-card .mc-name { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: #e2e8f0; }
+        .mini-card .mc-file { font-family: monospace; font-size: 0.65rem; color: #4a4560; margin: 0.25rem 0; }
+        .mini-card .mc-reading { font-size: 0.75rem; color: #b8b0cc; font-style: italic; margin-top: 0.5rem; line-height: 1.4; }
+        .mini-card .mc-action { font-size: 0.7rem; color: #4ade80; margin-top: 0.5rem; }
+        .mini-card .mc-action code { background: #111827; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.6rem; color: #93c5fd; }
+        
+        .past-priority {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: rgba(220, 38, 38, 0.05);
+            border: 1px solid #450a0a;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #fca5a5;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            border-top: 1px solid #1e1740;
+            color: #4a4560;
+            font-size: 0.8rem;
+        }
         .footer a { color: #7c3aed; text-decoration: none; }
+        .footer .divider { margin: 0 0.5rem; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>🔮 Repo Tarot Reader</h1>
-        <p>The cards reveal what the commit history whispers...</p>
-        <div class="meta">Repository: ~/projects/payment-api &nbsp;|&nbsp; Period: Jul 24 – Aug 23, 2026 &nbsp;|&nbsp; 89 commits analysed</div>
-    </div>
+    <!-- Starfield -->
+    <div class="starfield" id="starfield"></div>
     
-    <div class="stats">
-        <div class="stat-card"><div class="label">Total Readings</div><div class="value">7</div></div>
-        <div class="stat-card"><div class="label">Issues Surfaced</div><div class="value">12</div></div>
-        <div class="stat-card accent"><div class="label">Latest Reading</div><div class="value">Today</div></div>
-        <div class="stat-card"><div class="label">Next Reading</div><div class="value">Mon 9:00 AM</div></div>
-    </div>
-    
-    <h2 style="color: #e2e8f0; margin-bottom: 1rem; font-size: 1.1rem;">Latest Reading — August 23, 2026</h2>
-    
-    <div class="cards-grid">
-        <!-- PAST -->
-        <div class="tarot-card past">
-            <span class="card-position">Past</span>
-            <div class="card-emoji">⚡</div>
-            <div class="card-name">The Tower</div>
-            <div class="card-file">src/auth/tokenValidator.js</div>
-            
-            <div class="card-metrics">
-                <div class="metrics-header">📊 Metrics</div>
-                <ul>
-                    <li><span class="highlight">23 commits</span> in 30 days (team avg: 4)</li>
-                    <li>8 bug-fix commits (35% bug-fix ratio)</li>
-                    <li>2 reverts this week</li>
-                    <li>Last stable period: <span class="highlight">47 days ago</span></li>
-                    <li>Contributors: 3 (knowledge silo risk)</li>
-                </ul>
-            </div>
-            
-            <div class="card-reading">🔮 This module was built under Sprint 3 pressure and has been in firefighting mode since. The bug-fix ratio is 7x the project average. The Tower does not ask if it will fall — only when.</div>
-            
-            <div class="card-actions">
-                <div class="actions-header">⚡ Actions</div>
-                <ol>
-                    <li>Review: <code>git log --oneline --since="30 days" -- src/auth/tokenValidator.js</code></li>
-                    <li>Coverage: <code>npm test -- --coverage src/auth/</code></li>
-                    <li>Extract token refresh logic (lines 45-89) into <code>src/auth/tokenRefresh.ts</code></li>
-                </ol>
-            </div>
-            
-            <span class="card-trend trend-escalating">📈 Recurring — Tower 3x this week, escalating</span>
+    <div class="container">
+        <div class="header">
+            <span class="crystal-ball">🔮</span>
+            <h1>Repo Tarot Reader</h1>
+            <p class="subtitle">The cards reveal what the commit history whispers...</p>
+            <div class="meta">Repository: ~/projects/payment-api &nbsp;·&nbsp; Period: Jul 24 – Aug 23, 2026 &nbsp;·&nbsp; 89 commits analysed</div>
         </div>
         
-        <!-- PRESENT -->
-        <div class="tarot-card present">
-            <span class="card-position">Present</span>
-            <div class="card-emoji">👥</div>
-            <div class="card-name">The Lovers</div>
-            <div class="card-file">src/api/orders.js & src/db/orderQueries.js</div>
-            
-            <div class="card-metrics">
-                <div class="metrics-header">📊 Metrics</div>
-                <ul>
-                    <li>12 co-changes this week (<span class="highlight">92% coupling</span>)</li>
-                    <li>Every PR touching orders.js also touches orderQueries.js</li>
-                    <li>Combined: 847 lines across both files</li>
-                    <li>Shared imports: 4 modules</li>
-                    <li>Contributors: 2 (same pair every time)</li>
-                </ul>
-            </div>
-            
-            <div class="card-reading">🔮 These two files are in a codependent relationship — they cannot change alone. The 92% coupling score suggests they are one module pretending to be two, or they need a proper interface between them.</div>
-            
-            <div class="card-actions">
-                <div class="actions-header">⚡ Actions</div>
-                <ol>
-                    <li>Visualise: <code>git log --oneline --since="7 days" -- src/api/orders.js src/db/orderQueries.js</code></li>
-                    <li>Consider merging into <code>src/orders/index.ts</code> with clear public API</li>
-                    <li>Or separate with an interface: <code>src/orders/OrderRepository.ts</code></li>
-                </ol>
-            </div>
-            
-            <span class="card-trend trend-new">📈 New — first time flagged</span>
+        <div class="stats">
+            <div class="stat-card"><div class="label">Readings</div><div class="value">7</div></div>
+            <div class="stat-card"><div class="label">Issues Found</div><div class="value">12</div></div>
+            <div class="stat-card accent"><div class="label">Latest</div><div class="value">Today</div></div>
+            <div class="stat-card"><div class="label">Next</div><div class="value">Mon 9 AM</div></div>
         </div>
         
-        <!-- FUTURE -->
-        <div class="tarot-card future">
-            <span class="card-position">Future</span>
-            <div class="card-emoji">🃏</div>
-            <div class="card-name">The Fool</div>
-            <div class="card-file">src/services/notifications/</div>
-            
-            <div class="card-metrics">
-                <div class="metrics-header">📊 Metrics</div>
-                <ul>
-                    <li>3 new files created in last 5 days</li>
-                    <li><span class="highlight">0 test files</span> in this directory</li>
-                    <li>187 lines of code with zero coverage</li>
-                    <li>2 TODO comments, 1 FIXME</li>
-                    <li>Days until likely production deploy: ~4</li>
-                </ul>
+        <h2 class="section-header">Today's Reading — August 23, 2026</h2>
+        
+        <div class="cards-grid">
+            <!-- PAST -->
+            <div class="tarot-card past">
+                <span class="card-position">Past</span>
+                <div class="card-emoji">⚡</div>
+                <div class="card-name">The Tower</div>
+                <div class="card-file">src/auth/tokenValidator.js</div>
+                
+                <div class="card-metrics">
+                    <div class="metrics-header">📊 Metrics</div>
+                    <ul>
+                        <li><span class="highlight">23 commits</span> in 30 days (team avg: 4)</li>
+                        <li>8 bug-fix commits (35% bug-fix ratio)</li>
+                        <li>2 reverts this week</li>
+                        <li>Last stable period: <span class="highlight">47 days ago</span></li>
+                        <li>Contributors: 3 (knowledge silo risk)</li>
+                    </ul>
+                </div>
+                
+                <div class="card-reading">This module was built under Sprint 3 pressure and has been in firefighting mode since. The bug-fix ratio is 7× the project average. The Tower does not ask if it will fall — only when.</div>
+                
+                <div class="card-actions">
+                    <div class="actions-header">⚡ Actions</div>
+                    <ol>
+                        <li>Review: <code>git log --oneline --since="30 days" -- src/auth/tokenValidator.js</code></li>
+                        <li>Coverage: <code>npm test -- --coverage src/auth/</code></li>
+                        <li>Extract token refresh logic (lines 45-89) into <code>src/auth/tokenRefresh.ts</code></li>
+                    </ol>
+                </div>
+                
+                <span class="card-trend trend-escalating">📈 Recurring — Tower 3× this week</span>
             </div>
             
-            <div class="card-reading">🔮 The Fool steps boldly toward the cliff edge. 187 lines of notification logic with no safety net. At current velocity, this reaches production within the week — untested, unreviewed, unready.</div>
-            
-            <div class="card-actions">
-                <div class="actions-header">⚡ Actions</div>
-                <ol>
-                    <li>Create tests: <code>mkdir -p src/services/notifications/__tests__</code></li>
-                    <li>Check TODOs: <code>grep -rn "TODO\|FIXME" src/services/notifications/</code></li>
-                    <li>Add pre-merge gate: require test coverage > 60% for new modules</li>
-                </ol>
+            <!-- PRESENT -->
+            <div class="tarot-card present">
+                <span class="card-position">Present</span>
+                <div class="card-emoji">👥</div>
+                <div class="card-name">The Lovers</div>
+                <div class="card-file">src/api/orders.js & src/db/orderQueries.js</div>
+                
+                <div class="card-metrics">
+                    <div class="metrics-header">📊 Metrics</div>
+                    <ul>
+                        <li>12 co-changes this week (<span class="highlight">92% coupling</span>)</li>
+                        <li>Every PR touching orders.js also touches orderQueries.js</li>
+                        <li>Combined: 847 lines across both files</li>
+                        <li>Shared imports: 4 modules</li>
+                        <li>Contributors: 2 (same pair every time)</li>
+                    </ul>
+                </div>
+                
+                <div class="card-reading">These two files are bound in a codependent fate — they cannot change alone. The 92% coupling score whispers of a union that must be acknowledged or dissolved.</div>
+                
+                <div class="card-actions">
+                    <div class="actions-header">⚡ Actions</div>
+                    <ol>
+                        <li>Visualise: <code>git log --oneline --since="7 days" -- src/api/orders.js src/db/orderQueries.js</code></li>
+                        <li>Consider merging into <code>src/orders/index.ts</code> with clear public API</li>
+                        <li>Or separate with an interface: <code>src/orders/OrderRepository.ts</code></li>
+                    </ol>
+                </div>
+                
+                <span class="card-trend trend-new">✦ New — first time revealed</span>
             </div>
             
-            <span class="card-trend trend-escalating">📈 Growing — was 1 file Monday, now 3</span>
+            <!-- FUTURE -->
+            <div class="tarot-card future">
+                <span class="card-position">Future</span>
+                <div class="card-emoji">🃏</div>
+                <div class="card-name">The Fool</div>
+                <div class="card-file">src/services/notifications/</div>
+                
+                <div class="card-metrics">
+                    <div class="metrics-header">📊 Metrics</div>
+                    <ul>
+                        <li>3 new files created in last 5 days</li>
+                        <li><span class="highlight">0 test files</span> in this directory</li>
+                        <li>187 lines of code with zero coverage</li>
+                        <li>2 TODO comments, 1 FIXME</li>
+                        <li>Days until likely production: ~4</li>
+                    </ul>
+                </div>
+                
+                <div class="card-reading">The Fool steps boldly toward the cliff edge. 187 lines of notification logic with no safety net. The universe sees what the developer does not — the fall that awaits the untested.</div>
+                
+                <div class="card-actions">
+                    <div class="actions-header">⚡ Actions</div>
+                    <ol>
+                        <li>Create tests: <code>mkdir -p src/services/notifications/__tests__</code></li>
+                        <li>Check TODOs: <code>grep -rn "TODO\|FIXME" src/services/notifications/</code></li>
+                        <li>Add pre-merge gate: require coverage > 60% for new modules</li>
+                    </ol>
+                </div>
+                
+                <span class="card-trend trend-escalating">📈 Growing — 1 file Monday, now 3</span>
+            </div>
+        </div>
+        
+        <div class="spread-message">
+            <div class="label">━━━ THE SPREAD SPEAKS ━━━</div>
+            <div class="message">Your past shortcuts in auth are catching up (35% bug-fix ratio), your present energy is locked in codependent modules (92% co-change), and your future code runs unprotected toward the cliff (0% coverage). The pattern is speed without safeguards — and the cards say it ends this week unless you act.</div>
+        </div>
+        
+        <div class="top-priority">
+            <span class="priority-icon">🎯</span>
+            <div>
+                <div class="priority-label">Top Priority Today</div>
+                <div class="priority-text">Add tests to <code>src/services/notifications/</code> before it ships. Run <code>npm test -- --coverage src/services/notifications/</code> and ensure coverage exceeds 60% before the next PR merge. Four days from production. Zero safety net.</div>
+            </div>
+        </div>
+        
+        <!-- Past Readings (expandable) -->
+        <h2 class="section-header">Past Readings</h2>
+        
+        <div class="past-readings">
+            <!-- Aug 22 -->
+            <div class="reading-entry" onclick="this.classList.toggle('expanded')">
+                <div class="reading-entry-header">
+                    <span class="reading-date">Aug 22, 2026</span>
+                    <span class="reading-cards-row">👑 🏎️ 🌑</span>
+                    <span class="reading-names">The Emperor · The Chariot · The Moon</span>
+                    <span class="reading-priority">🎯 Add timezone tests</span>
+                    <span class="reading-toggle">▼</span>
+                </div>
+                <div class="reading-entry-body">
+                    <div class="mini-cards">
+                        <div class="mini-card">
+                            <div class="mc-position">Past</div>
+                            <div class="mc-emoji">👑</div>
+                            <div class="mc-name">The Emperor</div>
+                            <div class="mc-file">src/config/appConfig.ts</div>
+                            <div class="mc-reading">31 lifetime commits. 14 files depend on it. 47 config values where once there were 12. The Emperor's decrees grow contradictory.</div>
+                            <div class="mc-action">→ <code>grep -rl "appConfig" src/ | wc -l</code></div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Present</div>
+                            <div class="mc-emoji">🏎️</div>
+                            <div class="mc-name">The Chariot</div>
+                            <div class="mc-file">src/features/checkout/</div>
+                            <div class="mc-reading">17 commits in 5 days. 3 contributors racing in parallel. Zero integration tests guard the path. Speed without direction.</div>
+                            <div class="mc-action">→ <code>git log main..feature/checkout --oneline | wc -l</code></div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Future</div>
+                            <div class="mc-emoji">🌑</div>
+                            <div class="mc-name">The Moon</div>
+                            <div class="mc-file">src/utils/dateHelpers.js</div>
+                            <div class="mc-reading">94% coverage. All tests green. Yet 2 production incidents this month — both timezone bugs invisible to UTC-only CI.</div>
+                            <div class="mc-action">→ <code>TZ=Asia/Kolkata npx jest src/utils/dateHelpers.test.js</code></div>
+                        </div>
+                    </div>
+                    <div class="past-priority">🎯 Run <code>TZ=Asia/Kolkata npx jest src/utils/dateHelpers.test.js</code> — two incidents from the same root cause means a third is coming.</div>
+                </div>
+            </div>
+            
+            <!-- Aug 21 -->
+            <div class="reading-entry" onclick="this.classList.toggle('expanded')">
+                <div class="reading-entry-header">
+                    <span class="reading-date">Aug 21, 2026</span>
+                    <span class="reading-cards-row">⚡ ⭐ 💀</span>
+                    <span class="reading-names">The Tower · The Star · Death</span>
+                    <span class="reading-priority">🎯 Rewrite tokenValidator</span>
+                    <span class="reading-toggle">▼</span>
+                </div>
+                <div class="reading-entry-body">
+                    <div class="mini-cards">
+                        <div class="mini-card">
+                            <div class="mc-position">Past</div>
+                            <div class="mc-emoji">⚡</div>
+                            <div class="mc-name">The Tower</div>
+                            <div class="mc-file">src/auth/tokenValidator.js</div>
+                            <div class="mc-reading">21 commits at this point. Bug-fix ratio climbing. The cracks were already visible — today they widen.</div>
+                            <div class="mc-action">→ <code>git log --grep="fix" -- src/auth/tokenValidator.js</code></div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Present</div>
+                            <div class="mc-emoji">⭐</div>
+                            <div class="mc-name">The Star</div>
+                            <div class="mc-file">src/payments/stripe.ts</div>
+                            <div class="mc-reading">Recently refactored. 96% coverage. Clear naming. Strong docs. This is what good looks like — let it guide the rest.</div>
+                            <div class="mc-action">→ Use as reference architecture for other modules</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Future</div>
+                            <div class="mc-emoji">💀</div>
+                            <div class="mc-name">Death</div>
+                            <div class="mc-file">src/utils/legacy.js</div>
+                            <div class="mc-reading">Last meaningful change: 4 months ago. 3 files still import it. Death is not loss — it is transformation. Remove what no longer serves.</div>
+                            <div class="mc-action">→ <code>grep -rl "legacy" src/ | wc -l</code></div>
+                        </div>
+                    </div>
+                    <div class="past-priority">🎯 Begin tokenValidator rewrite — use src/payments/stripe.ts as the architectural template.</div>
+                </div>
+            </div>
+            
+            <!-- Aug 20 -->
+            <div class="reading-entry" onclick="this.classList.toggle('expanded')">
+                <div class="reading-entry-header">
+                    <span class="reading-date">Aug 20, 2026</span>
+                    <span class="reading-cards-row">🏔️ ⚖️ 📯</span>
+                    <span class="reading-names">The Hermit · Temperance · Judgement</span>
+                    <span class="reading-priority">🎯 Remove dead legacy.js</span>
+                    <span class="reading-toggle">▼</span>
+                </div>
+                <div class="reading-entry-body">
+                    <div class="mini-cards">
+                        <div class="mini-card">
+                            <div class="mc-position">Past</div>
+                            <div class="mc-emoji">🏔️</div>
+                            <div class="mc-name">The Hermit</div>
+                            <div class="mc-file">src/middleware/rateLimit.js</div>
+                            <div class="mc-reading">No commits in 97 days. Still imported by 6 files. The Hermit meditates in silence — is this wisdom or abandonment?</div>
+                            <div class="mc-action">→ <code>git log --since="90 days" -- src/middleware/rateLimit.js</code></div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Present</div>
+                            <div class="mc-emoji">⚖️</div>
+                            <div class="mc-name">Temperance</div>
+                            <div class="mc-file">src/db/migrations/</div>
+                            <div class="mc-reading">Steady, measured progress. 2 migrations this week, both clean. Tests pass. No rush. This is balance in motion.</div>
+                            <div class="mc-action">→ Continue as-is. No intervention needed.</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Future</div>
+                            <div class="mc-emoji">📯</div>
+                            <div class="mc-name">Judgement</div>
+                            <div class="mc-file">src/api/ (REST vs GraphQL branches)</div>
+                            <div class="mc-reading">Two branches diverge. One builds REST endpoints, the other GraphQL. Both grow daily. A decision approaches — choose before the merge becomes impossible.</div>
+                            <div class="mc-action">→ Schedule architecture decision meeting this week</div>
+                        </div>
+                    </div>
+                    <div class="past-priority">🎯 Remove src/utils/legacy.js — only 3 imports remain. Delete, update imports, ship.</div>
+                </div>
+            </div>
+            
+            <!-- Aug 19 -->
+            <div class="reading-entry" onclick="this.classList.toggle('expanded')">
+                <div class="reading-entry-header">
+                    <span class="reading-date">Aug 19, 2026</span>
+                    <span class="reading-cards-row">💪 🎡 ☀️</span>
+                    <span class="reading-names">Strength · Wheel of Fortune · The Sun</span>
+                    <span class="reading-priority">🎯 Fix flaky payments CI</span>
+                    <span class="reading-toggle">▼</span>
+                </div>
+                <div class="reading-entry-body">
+                    <div class="mini-cards">
+                        <div class="mini-card">
+                            <div class="mc-position">Past</div>
+                            <div class="mc-emoji">💪</div>
+                            <div class="mc-name">Strength</div>
+                            <div class="mc-file">src/core/eventBus.ts</div>
+                            <div class="mc-reading">Created 8 months ago. Changed 3 times total. Zero bugs. 100% coverage. This module is a fortress — Strength earned through simplicity.</div>
+                            <div class="mc-action">→ No action needed. Celebrate stability.</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Present</div>
+                            <div class="mc-emoji">🎡</div>
+                            <div class="mc-name">Wheel of Fortune</div>
+                            <div class="mc-file">src/payments/__tests__/stripe.test.ts</div>
+                            <div class="mc-reading">CI pass rate: 74%. Test passes locally but fails in CI 1 in 4 times. The Wheel spins — you never know which run will fail.</div>
+                            <div class="mc-action">→ <code>npx jest --detectOpenHandles src/payments/</code></div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mc-position">Future</div>
+                            <div class="mc-emoji">☀️</div>
+                            <div class="mc-name">The Sun</div>
+                            <div class="mc-file">src/features/dashboard/</div>
+                            <div class="mc-reading">Feature branch merged yesterday. 14 files, all tested, all documented. The Sun shines on completed work. Momentum is yours.</div>
+                            <div class="mc-action">→ Ship it. The stars are aligned.</div>
+                        </div>
+                    </div>
+                    <div class="past-priority">🎯 Fix flaky test: <code>npx jest --detectOpenHandles src/payments/</code> — 74% CI pass rate is eroding team trust in the suite.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Repo Tarot Reader v1.0.0</p>
+            <p style="margin-top: 0.5rem;">
+                A <a href="https://kiro.dev/crew/">Kiro Crew</a> App
+                <span class="divider">·</span>
+                Built for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon</a>
+            </p>
         </div>
     </div>
     
-    <div class="spread-message">
-        <div class="label">━━━ THE SPREAD SPEAKS ━━━</div>
-        <div class="message">Your past shortcuts in auth are catching up (35% bug-fix ratio), your present energy is locked in tightly-coupled modules (92% co-change), and your future code runs unprotected (0% coverage). The pattern is clear: speed without safeguards is catching up to you.</div>
-    </div>
-    
-    <div class="top-priority">
-        <span class="priority-icon">🎯</span>
-        <div class="priority-content">
-            <div class="priority-label">Top Priority Today</div>
-            <div class="priority-text">Add tests to <code>src/services/notifications/</code> before it ships. Run <code>npm test -- --coverage src/services/notifications/</code> and ensure coverage exceeds 60% before the next PR merge. This is 4 days from production with zero safety net.</div>
-        </div>
-    </div>
-    
-    <div class="history">
-        <h2>Past Readings</h2>
-        <div class="history-item">
-            <span class="history-date">Aug 22</span>
-            <span class="history-cards">👑 🏎️ 🌑</span>
-            <span class="history-names">The Emperor • The Chariot • The Moon</span>
-            <span class="history-priority">🎯 Add timezone tests to dateHelpers</span>
-        </div>
-        <div class="history-item">
-            <span class="history-date">Aug 21</span>
-            <span class="history-cards">⚡ ⭐ 💀</span>
-            <span class="history-names">The Tower • The Star • Death</span>
-            <span class="history-priority">🎯 Rewrite tokenValidator module</span>
-        </div>
-        <div class="history-item">
-            <span class="history-date">Aug 20</span>
-            <span class="history-cards">🏔️ ⚖️ 📯</span>
-            <span class="history-names">The Hermit • Temperance • Judgement</span>
-            <span class="history-priority">🎯 Remove dead utils/legacy.js</span>
-        </div>
-        <div class="history-item">
-            <span class="history-date">Aug 19</span>
-            <span class="history-cards">💪 🎡 ☀️</span>
-            <span class="history-names">Strength • Wheel of Fortune • The Sun</span>
-            <span class="history-priority">🎯 Fix flaky CI in payments module</span>
-        </div>
-    </div>
-    
-    <div class="footer">
-        <p>Repo Tarot Reader v1.0.0 — A <a href="https://kiro.dev/crew/">Kiro Crew</a> App</p>
-        <p style="margin-top: 0.5rem;">Built for the <a href="https://codingagents.fyi/hackathon/kiro/">Ready, Spec, Ship Hackathon</a></p>
-    </div>
+    <script>
+        // Generate starfield
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            star.style.width = (1 + Math.random() * 2) + 'px';
+            star.style.height = star.style.width;
+            starfield.appendChild(star);
+        }
+    </script>
 </body>
 </html>
