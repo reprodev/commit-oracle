@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0533"/>
+      <stop offset="50%" stop-color="#2d1b69"/>
+      <stop offset="100%" stop-color="#0f0f2e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4d03f"/>
+      <stop offset="50%" stop-color="#f8e473"/>
+      <stop offset="100%" stop-color="#d4ac0d"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="40%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="288" fill="url(#bg)"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="50" r="2" opacity="0.6"/>
+    <circle cx="260" cy="90" r="1.5" opacity="0.4"/>
+    <circle cx="980" cy="60" r="2" opacity="0.5"/>
+    <circle cx="1080" cy="120" r="1.5" opacity="0.4"/>
+    <circle cx="700" cy="40" r="1.5" opacity="0.5"/>
+    <circle cx="1120" cy="220" r="2" opacity="0.4"/>
+  </g>
+
+  <!-- Crystal orb on the left -->
+  <circle cx="150" cy="144" r="110" fill="url(#orbGlow)"/>
+  <circle cx="150" cy="144" r="78" fill="none" stroke="#7c3aed" stroke-width="2" opacity="0.35"/>
+  <circle cx="150" cy="144" r="66" fill="url(#orb)" stroke="#c4b5fd" stroke-width="2"/>
+  <ellipse cx="128" cy="120" rx="22" ry="15" fill="#ffffff" opacity="0.35"/>
+  <path d="M150 100 l6 32 l32 6 l-32 6 l-6 32 l-6 -32 l-32 -6 l32 -6 z" fill="#f8e473" opacity="0.85"/>
+
+  <!-- Title block -->
+  <text x="300" y="130" font-family="Georgia, serif" font-size="52" font-weight="bold" fill="url(#gold)">Commit Oracle</text>
+  <text x="302" y="172" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#c4b5fd">Daily three-card spreads drawn from your git history</text>
+  <text x="302" y="210" font-family="monospace" font-size="15" fill="#8b5cf6">Past  •  Present  •  Future  —  with metrics and commands</text>
+</svg>

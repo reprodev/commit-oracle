@@ -4,6 +4,19 @@
   "displayName": "Commit Oracle",
   "description": "A daily code health oracle that draws three-card tarot spreads from your codebase — surfacing past decisions, present hotspots, and future risks with concrete metrics and actionable commands.",
   "author": "reprodev",
+  "license": "MIT",
+  "tags": ["code-quality", "git", "code-review", "developer-tools"],
+  "highlights": [
+    "Draws a daily Past/Present/Future spread from real git history, never random cards",
+    "Maps commit frequency, file churn, co-changes, and dead code to 18 Major Arcana archetypes",
+    "Every card ends with concrete metrics and an actionable command to run",
+    "Weekly Monday deep reading surfaces the dominant theme of the past week",
+    "Handles empty and single-file repos gracefully"
+  ],
+  "iconPath": "assets/icon.png",
+  "heroImage": "assets/hero.png",
+  "heroImageDetail": "assets/hero-detail.png",
+  "screenshots": ["assets/screenshot-reading.png"],
   "agents": ["agents/tarot-reader.json"],
   "skills": ["skills/tarot-reading", "skills/weekly-retrospective"],
   "ui": {

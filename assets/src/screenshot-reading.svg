@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#160428"/>
+      <stop offset="100%" stop-color="#0b0b22"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4d03f"/>
+      <stop offset="100%" stop-color="#d4ac0d"/>
+    </linearGradient>
+    <filter id="cardshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+
+  <!-- Top bar -->
+  <rect x="0" y="0" width="1200" height="72" fill="#1a0533"/>
+  <circle cx="44" cy="36" r="14" fill="none" stroke="#a855f7" stroke-width="2"/>
+  <path d="M44 24 l3 10 l10 3 l-10 3 l-3 10 l-3 -10 l-10 -3 l10 -3 z" fill="#f8e473"/>
+  <text x="72" y="44" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="url(#gold)">Commit Oracle</text>
+  <text x="1156" y="44" font-family="monospace" font-size="14" fill="#8b5cf6" text-anchor="end">Mon 09:00 · daily reading</text>
+
+  <!-- Section heading -->
+  <text x="40" y="128" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#c4b5fd">Today the deck speaks of your repository...</text>
+
+  <!-- Card column template: three cards -->
+  <!-- PAST -->
+  <g filter="url(#cardshadow)">
+    <rect x="40" y="160" width="360" height="520" rx="14" fill="#1c1206" stroke="#d97706" stroke-width="2"/>
+    <text x="220" y="205" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#fbbf24" text-anchor="middle">PAST · The Tower</text>
+    <circle cx="220" cy="285" r="42" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.7"/>
+    <path d="M220 253 l7 32 l32 7 l-32 7 l-7 32 l-7 -32 l-32 -7 l32 -7 z" fill="#fbbf24"/>
+    <text x="70" y="380" font-family="Helvetica, sans-serif" font-size="15" fill="#e5d3b3">A sweeping refactor shook</text>
+    <text x="70" y="404" font-family="Helvetica, sans-serif" font-size="15" fill="#e5d3b3">the foundations 18 days ago.</text>
+    <text x="70" y="452" font-family="monospace" font-size="13" fill="#f59e0b">42 commits · 3.1k lines moved</text>
+    <text x="70" y="476" font-family="monospace" font-size="13" fill="#f59e0b">auth/ touched in 61% of them</text>
+    <rect x="70" y="560" width="300" height="70" rx="8" fill="#0f0a02" stroke="#4a3410" stroke-width="1"/>
+    <text x="86" y="588" font-family="monospace" font-size="12" fill="#9a8a6a">$ git log --stat --since=</text>
+    <text x="86" y="610" font-family="monospace" font-size="12" fill="#9a8a6a">  "30 days ago" -- auth/</text>
+  </g>
+
+  <!-- PRESENT -->
+  <g filter="url(#cardshadow)">
+    <rect x="420" y="160" width="360" height="520" rx="14" fill="#050f22" stroke="#2563eb" stroke-width="2"/>
+    <text x="600" y="205" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#93c5fd" text-anchor="middle">PRESENT · The Hermit</text>
+    <circle cx="600" cy="285" r="42" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.7"/>
+    <circle cx="600" cy="285" r="24" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="450" y="380" font-family="Helvetica, sans-serif" font-size="15" fill="#cdd9ef">One file carries the work</text>
+    <text x="450" y="404" font-family="Helvetica, sans-serif" font-size="15" fill="#cdd9ef">alone this week.</text>
+    <text x="450" y="452" font-family="monospace" font-size="13" fill="#60a5fa">parser.ts · 27 changes / 7d</text>
+    <text x="450" y="476" font-family="monospace" font-size="13" fill="#60a5fa">no co-author, no tests added</text>
+    <rect x="450" y="560" width="300" height="70" rx="8" fill="#020813" stroke="#123055" stroke-width="1"/>
+    <text x="466" y="588" font-family="monospace" font-size="12" fill="#6b84ad">$ git log --oneline -- </text>
+    <text x="466" y="610" font-family="monospace" font-size="12" fill="#6b84ad">  src/parser.ts | head</text>
+  </g>
+
+  <!-- FUTURE -->
+  <g filter="url(#cardshadow)">
+    <rect x="800" y="160" width="360" height="520" rx="14" fill="#04160c" stroke="#16a34a" stroke-width="2"/>
+    <text x="980" y="205" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#86efac" text-anchor="middle">FUTURE · The Star</text>
+    <path d="M980 250 l40 34 h-24 v34 h-32 v-34 h-24 z" fill="#4ade80" opacity="0.9"/>
+    <text x="830" y="380" font-family="Helvetica, sans-serif" font-size="15" fill="#cdeed7">Dead code lingers, ready</text>
+    <text x="830" y="404" font-family="Helvetica, sans-serif" font-size="15" fill="#cdeed7">to be pruned for clarity.</text>
+    <text x="830" y="452" font-family="monospace" font-size="13" fill="#4ade80">4 exports · 0 references</text>
+    <text x="830" y="476" font-family="monospace" font-size="13" fill="#4ade80">legacy/format.ts is orphaned</text>
+    <rect x="830" y="560" width="300" height="70" rx="8" fill="#020e07" stroke="#0f3a22" stroke-width="1"/>
+    <text x="846" y="588" font-family="monospace" font-size="12" fill="#6fae85">$ npx knip --include files</text>
+    <text x="846" y="610" font-family="monospace" font-size="12" fill="#6fae85">  # then remove the orphans</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="720" font-family="monospace" font-size="14" fill="#8b5cf6" text-anchor="middle">Every card grounded in real git data — never a random draw.</text>
+</svg>

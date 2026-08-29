@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0533"/>
+      <stop offset="50%" stop-color="#2d1b69"/>
+      <stop offset="100%" stop-color="#0f0f2e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4d03f"/>
+      <stop offset="50%" stop-color="#f8e473"/>
+      <stop offset="100%" stop-color="#d4ac0d"/>
+    </linearGradient>
+    <linearGradient id="pastcard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b2410"/>
+      <stop offset="100%" stop-color="#1a0f05"/>
+    </linearGradient>
+    <linearGradient id="presentcard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10234a"/>
+      <stop offset="100%" stop-color="#050d1f"/>
+    </linearGradient>
+    <linearGradient id="futurecard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f3320"/>
+      <stop offset="100%" stop-color="#04120a"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="40%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <filter id="softshadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <!-- Starfield -->
+  <g fill="#ffffff">
+    <circle cx="90" cy="70" r="2" opacity="0.6"/>
+    <circle cx="220" cy="120" r="1.5" opacity="0.4"/>
+    <circle cx="340" cy="60" r="2" opacity="0.5"/>
+    <circle cx="900" cy="80" r="2" opacity="0.6"/>
+    <circle cx="1050" cy="130" r="1.5" opacity="0.4"/>
+    <circle cx="1130" cy="60" r="2" opacity="0.5"/>
+    <circle cx="150" cy="600" r="1.5" opacity="0.4"/>
+    <circle cx="1080" cy="600" r="2" opacity="0.5"/>
+    <circle cx="600" cy="40" r="1.5" opacity="0.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="120" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="url(#gold)" text-anchor="middle">Commit Oracle</text>
+  <text x="600" y="162" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#c4b5fd" text-anchor="middle">The cards reveal what the commit history whispers</text>
+
+  <!-- Three-card spread -->
+  <!-- PAST -->
+  <g filter="url(#softshadow)">
+    <rect x="270" y="230" width="180" height="270" rx="12" fill="url(#pastcard)" stroke="#d97706" stroke-width="2"/>
+    <rect x="284" y="244" width="152" height="242" rx="6" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+    <text x="360" y="290" font-family="Georgia, serif" font-size="20" fill="#fbbf24" text-anchor="middle" font-weight="bold">PAST</text>
+    <circle cx="360" cy="370" r="34" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.7"/>
+    <path d="M360 344 l6 26 l26 6 l-26 6 l-6 26 l-6 -26 l-26 -6 l26 -6 z" fill="#fbbf24"/>
+    <text x="360" y="470" font-family="monospace" font-size="14" fill="#f59e0b" text-anchor="middle">git log</text>
+  </g>
+
+  <!-- PRESENT -->
+  <g filter="url(#softshadow)">
+    <rect x="510" y="205" width="180" height="270" rx="12" fill="url(#presentcard)" stroke="#2563eb" stroke-width="2"/>
+    <rect x="524" y="219" width="152" height="242" rx="6" fill="none" stroke="#60a5fa" stroke-width="1" opacity="0.5"/>
+    <text x="600" y="265" font-family="Georgia, serif" font-size="20" fill="#93c5fd" text-anchor="middle" font-weight="bold">PRESENT</text>
+    <circle cx="600" cy="345" r="36" fill="url(#orb)" stroke="#c4b5fd" stroke-width="2"/>
+    <ellipse cx="588" cy="333" rx="12" ry="8" fill="#ffffff" opacity="0.35"/>
+    <text x="600" y="445" font-family="monospace" font-size="14" fill="#60a5fa" text-anchor="middle">churn</text>
+  </g>
+
+  <!-- FUTURE -->
+  <g filter="url(#softshadow)">
+    <rect x="750" y="230" width="180" height="270" rx="12" fill="url(#futurecard)" stroke="#16a34a" stroke-width="2"/>
+    <rect x="764" y="244" width="152" height="242" rx="6" fill="none" stroke="#4ade80" stroke-width="1" opacity="0.5"/>
+    <text x="840" y="290" font-family="Georgia, serif" font-size="20" fill="#86efac" text-anchor="middle" font-weight="bold">FUTURE</text>
+    <path d="M840 338 l30 26 h-18 v26 h-24 v-26 h-18 z" fill="#4ade80" opacity="0.9"/>
+    <text x="840" y="470" font-family="monospace" font-size="14" fill="#4ade80" text-anchor="middle">risk</text>
+  </g>
+
+  <!-- Footer tag -->
+  <text x="600" y="600" font-family="monospace" font-size="18" fill="#8b5cf6" text-anchor="middle">A Kiro Crew App  •  Daily three-card spreads from your codebase</text>
+</svg>
