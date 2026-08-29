@@ -147,6 +147,11 @@ commit-oracle/
 
 - [Kiro Crew](https://github.com/kirodotdev/KiroCrew) installed and running
 - A git repository to analyse (the app reads from whatever repo you point it at)
+- **Third-party apps enabled.** Kiro Crew refuses to run a third-party app's
+  agents, skills, and crons unless the operator opts in. Set
+  `agent.apps_allow_third_party` to `true` in `~/.kiro/crew/config.json` before
+  installing, otherwise `enable` reports `app_execution_denied`. Only the
+  literal boolean `true` enables it.
 
 ## Installation
 
