@@ -2,7 +2,7 @@ import { jsxs as r, Fragment as f, jsx as t } from "react/jsx-runtime";
 import { useAppApi as I } from "@kirocrew/app-sdk";
 import { PageHeader as W, StatCard as b, Btn as H, Card as $, Badge as j } from "@kirocrew/app-sdk/ui";
 import { useState as m, useRef as F, useCallback as A, useEffect as J } from "react";
-const C = "/api/apps/commit-oracle/readings", D = 1e4, z = 6 * 6e4, B = {
+const C = "/api/apps/commit-oracle/readings", D = 1e4, z = 8 * 6e4, B = {
   "The Tower": "⚡",
   "The Fool": "🃏",
   Strength: "💪",

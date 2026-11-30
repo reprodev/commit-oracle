@@ -12,6 +12,7 @@ plain text, so the page can show it.
 
 import asyncio
 import datetime
+import hashlib
 import json
 import re
 
@@ -116,8 +117,25 @@ def own_jobs(ctx):
     return [j for j in ctx.cron.list_jobs() if str(_field(j, "name") or "").startswith(APP_JOB_PREFIX)]
 
 
+def _digest(text):
+    return hashlib.sha256(str(text).encode("utf-8", "replace")).hexdigest()
+
+
+def _dedupe(items):
+    """Drop older records whose job and text repeat a newer one (e.g. a cancelled run)."""
+    seen, kept = set(), []
+    for item in items:
+        key = (item.get("job"), item.get("text"))
+        if key in seen:
+            continue
+        seen.add(key)
+        kept.append(item)
+    return kept
+
+
 def _capture_sync(ctx):
     data = _load(ctx)
+    before = len(data["items"])
     changed = False
     for job in own_jobs(ctx):
         job_id = str(_field(job, "id") or "")
@@ -125,9 +143,19 @@ def _capture_sync(ctx):
         result = _field(job, "last_result")
         if not job_id or not run_ts or not result:
             continue
-        if data["seen"].get(job_id) == run_ts:
+        digest = _digest(result)
+        previous = data["seen"].get(job_id)
+        if isinstance(previous, dict) and (previous.get("ts") == run_ts or previous.get("hash") == digest):
+            # Same run, or a new run time with the old text (a cancelled or failed run).
+            if previous.get("ts") != run_ts:
+                data["seen"][job_id] = {"ts": run_ts, "hash": digest}
+                changed = True
             continue
-        data["seen"][job_id] = run_ts
+        if previous == run_ts:
+            data["seen"][job_id] = {"ts": run_ts, "hash": digest}
+            changed = True
+            continue
+        data["seen"][job_id] = {"ts": run_ts, "hash": digest}
         changed = True
         ran_at = datetime.datetime.fromtimestamp(float(run_ts), datetime.timezone.utc).isoformat()
         record_id = f"{job_id}-{int(float(run_ts))}"
@@ -142,9 +170,9 @@ def _capture_sync(ctx):
             "reading": reading,
             "text": visible[:12000],
         })
-    if changed:
-        data["items"].sort(key=lambda r: r["ran_at"], reverse=True)
-        data["items"] = data["items"][:MAX_READINGS]
+    data["items"].sort(key=lambda r: r["ran_at"], reverse=True)
+    data["items"] = _dedupe(data["items"])[:MAX_READINGS]
+    if changed or len(data["items"]) != before:
         ctx.storage.set(STORE_KEY, data)
     return data
 

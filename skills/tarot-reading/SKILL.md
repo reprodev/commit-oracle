@@ -204,7 +204,7 @@ To perform a reading, gather ALL of these:
 11. `git log --format=%h -- <file>` for each of the 3-5 most-changed files — compare the hash lists to find co-change pairs (The Lovers candidates). Use the whole history when the repo has fewer than 50 commits, otherwise the last 90 days; never use the 30-day or 7-day window for co-changes. Coupling score = shared commits / the larger of the two files' commit counts, Lovers above 0.7 over 3+ shared commits
 12. `git grep -l -w <name>` (one name per command) — files that reference a name (import counts for The Magician; possibly unused code for The Hermit and Death)
 
-Scheduled readings run with nobody available to approve commands. Kiro Crew runs single read-only commands like these without asking, but a command with a pipe, `;`, `&&`, redirection or several `-e` patterns waits for the owner's approval and is refused after three minutes if nobody answers. Keep every command a single command in exactly these shapes.
+Scheduled readings run with nobody available to approve commands. Kiro Crew runs single read-only commands like these without asking, but a command with a pipe, `;`, `&&`, redirection or several `-e` patterns waits for the owner's approval and is refused after three minutes if nobody answers. Keep every command a single command in exactly these shapes, and never put the `|` character in a command, not even inside quotes or a search pattern.
 
 ## Edge Cases
 

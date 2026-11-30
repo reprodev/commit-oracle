@@ -62,7 +62,7 @@ interface ReadingsResponse {
 
 const READINGS_PATH = '/api/apps/commit-oracle/readings'
 const POLL_MS = 10_000
-const DRAW_TIMEOUT_MS = 6 * 60_000
+const DRAW_TIMEOUT_MS = 8 * 60_000
 
 const cardEmojis: Record<string, string> = {
   'The Tower': '⚡',
