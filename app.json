@@ -17,6 +17,9 @@
   "heroImage": "assets/hero.png",
   "heroImageDetail": "assets/hero-detail.png",
   "screenshots": ["assets/screenshot-reading.png"],
+  "permissions": {
+    "cron": true
+  },
   "agents": ["agents/tarot-reader.json"],
   "skills": ["skills/tarot-reading", "skills/weekly-retrospective"],
   "ui": {
