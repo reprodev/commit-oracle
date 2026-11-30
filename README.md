@@ -234,14 +234,16 @@ set. Change one with `kirocrew cron update <job-id> --timezone Europe/London`.
 Each run's reading is saved with the job and shown in its session in the chat
 sidebar. The Oracle dashboard page does not display readings yet.
 
-**What the agent may run without asking.** The agent's definition pre-approves
-read-only git commands (`git log`, `git shortlog`, `git show`, `git diff`,
-`git ls-files` and similar), plus one counting pipeline,
-`git log ... | sort | uniq -c | sort -rn | head -n N`, so scheduled readings
-work unattended. Commands chained with `;` or `&&`, other pipes, redirection and
-command substitution are not pre-approved, and in a scheduled run they are
-refused. Kiro CLI may also allow some simple read-only commands such as `cat`
-without a prompt.
+**What runs without asking.** Kiro Crew decides which of the agent's shell
+commands need your approval. It runs single read-only commands such as
+`git log`, `git show`, `git shortlog`, `git rev-list --count`, `git ls-files`
+and `git grep -l -w <name>` automatically. A command with a pipe, `;`, `&&`,
+redirection or command substitution waits for your approval in the dashboard,
+and in a scheduled run nobody is there to answer, so it is refused after three
+minutes. The agent is instructed to use only single read-only commands, so
+scheduled readings run without any approvals. The `toolsSettings` allowlist in
+`agents/tarot-reader.json` applies only when the agent runs under Kiro CLI on
+its own, outside Kiro Crew.
 
 ## How It Works
 

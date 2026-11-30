@@ -193,14 +193,18 @@ To perform a reading, gather ALL of these:
 
 1. `git log --oneline --since="30 days ago"` — recent activity overview
 2. `git log --oneline --since="7 days ago" --name-only` — current hotspots
-3. `git shortlog -sn --since="30 days ago"` — contributor activity
+3. `git shortlog -sn --since="30 days ago" HEAD` — contributor activity
 4. `git log --diff-filter=A --since="14 days ago" --name-only` — new files (The Fool candidates)
 5. `git log --diff-filter=D --since="14 days ago" --name-only` — deleted files (Death candidates)
 6. `git log --oneline --since="90 days ago" --until="30 days ago"` — historical patterns for Past card
-7. `git log --oneline --grep="fix\|bug\|patch\|hotfix" --since="30 days ago" --name-only` — bug-fix patterns
-8. `git log --oneline --since="7 days ago" --name-only | sort | uniq -c | sort -rn | head -20` — most-changed files this week
+7. `git log --oneline -i --grep=fix --grep=bug --grep=patch --grep=hotfix --since="30 days ago" --name-only` — bug-fix patterns
+8. `git log --since="7 days ago" --name-only --format=` — files changed this week; then `git rev-list --count --since="7 days ago" HEAD -- <file>` for the exact count of each top candidate
 9. `git log --all --oneline --since="30 days ago" -- [hot file]` — deep dive on hottest files
-10. `find . -name "*.test.*" -o -name "*.spec.*" | head -20` — test file inventory
+10. `git ls-files '*.test.*' '*.spec.*' '*_test.*' 'test_*'` — test file inventory
+11. `git log --format=%h -- <file>` for each of the 3-5 most-changed files — compare the hash lists to find co-change pairs (The Lovers candidates). Use the whole history when the repo has fewer than 50 commits, otherwise the last 90 days; never use the 30-day or 7-day window for co-changes. Coupling score = shared commits / the larger of the two files' commit counts, Lovers above 0.7 over 3+ shared commits
+12. `git grep -l -w <name>` (one name per command) — files that reference a name (import counts for The Magician; possibly unused code for The Hermit and Death)
+
+Scheduled readings run with nobody available to approve commands. Kiro Crew runs single read-only commands like these without asking, but a command with a pipe, `;`, `&&`, redirection or several `-e` patterns waits for the owner's approval and is refused after three minutes if nobody answers. Keep every command a single command in exactly these shapes.
 
 ## Edge Cases
 
