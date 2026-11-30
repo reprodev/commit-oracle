@@ -1,5 +1,5 @@
 import { useAppApi } from '@kirocrew/app-sdk'
-import { Card, PageHeader, StatCard, Badge } from '@kirocrew/app-sdk/ui'
+import { Card, PageHeader, StatCard, Badge, Btn } from '@kirocrew/app-sdk/ui'
 import { useState, useEffect, useCallback, useRef } from 'react'
 
 interface Metric {
@@ -288,7 +288,10 @@ export default function CommitOracleDashboard() {
       <PageHeader title="🔮 Commit Oracle" subtitle="The cards reveal what the commit history whispers..." />
 
       <div className="px-6 pb-8">
-        <div className="grid gap-3.5 grid-cols-4 mb-6">
+        <div
+          className="mb-6"
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '14px' }}
+        >
           <StatCard label="Total Readings" value={String(records.length)} />
           <StatCard label="Issues Surfaced" value={String(issuesSurfaced)} />
           <StatCard
@@ -300,14 +303,15 @@ export default function CommitOracleDashboard() {
         </div>
 
         <div className="flex items-center gap-3 mb-6">
-          <button
+          <Btn
+            primary
             type="button"
+            busy={drawing}
+            disabled={needsRepo || !!error}
             onClick={() => void drawNow()}
-            disabled={drawing || needsRepo || !!error}
-            className="px-4 py-2 rounded bg-indigo-700 text-white text-sm font-semibold hover:bg-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {drawing ? 'Drawing…' : '🔮 Draw now'}
-          </button>
+          </Btn>
           {daily?.project_path && (
             <span className="text-xs text-gray-500 font-mono break-all">Reading {daily.project_path}</span>
           )}
