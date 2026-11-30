@@ -60,7 +60,7 @@ Speed without safeguards is catching up to you.
 🎯 Top Priority: Add tests to src/services/notifications/ before it ships.
 ```
 
-> Open `docs/demo.html` in a browser to see the full interactive dashboard mockup with expandable past readings.
+> Open `docs/demo.html` in a browser to see a mockup of the planned dashboard with expandable past readings. The installed Oracle page does not display readings yet.
 
 ## Features
 
@@ -69,7 +69,7 @@ Speed without safeguards is catching up to you.
 | 🤖 Agent | Analyses git history, file churn, co-change patterns, bug-fix ratios, and contributor activity |
 | 📚 Skill | Maps 18 tarot archetypes to code situations with per-card metrics and action templates |
 | ⏰ Cron | Daily reading (weekdays 9 AM) + deep weekly reading (Mondays) |
-| 📊 Dashboard | Card display with metrics, actions, trends, top priority, and expandable history |
+| 📊 Dashboard | Oracle page with card display, metrics, actions and history. Readings are not wired to it yet, so it shows an empty state (see `docs/demo.html` for the intended design) |
 
 ## The Tarot Deck
 
@@ -147,11 +147,13 @@ commit-oracle/
 
 - [Kiro Crew](https://github.com/kirodotdev/KiroCrew) installed and running
 - A git repository to analyse (the app reads from whatever repo you point it at)
-- **Third-party apps enabled.** Kiro Crew refuses to run a third-party app's
-  agents, skills, and crons unless the operator opts in. Set
-  `agent.apps_allow_third_party` to `true` in `~/.kiro/crew/config.json` before
-  installing, otherwise `enable` reports `app_execution_denied`. Only the
-  literal boolean `true` enables it.
+- **Third-party apps trusted.** Kiro Crew refuses to run a third-party app's
+  agents, skills, and crons until the operator trusts it. Either trust this app
+  alone when enabling it from the dashboard (Settings > Security > Third-party
+  apps lists and revokes those grants), or set `agent.apps_allow_third_party`
+  to `true` in `~/.kiro/crew/config.json` to trust all third-party apps.
+  If you edit `config.json` by hand, the gateway keeps its saved copy until you
+  approve the change in Settings > Security or with `kirocrew config pending`.
 
 ## Installation
 
@@ -176,20 +178,23 @@ The UI is pre-built — no npm install required.
 .\scripts\install.ps1
 ```
 
-**Manual install:**
+The scripts call the gateway's HTTP API, so they need the gateway running on
+the same machine. If it runs in Docker, use the CLI inside the container
+instead (below).
+
+**Manual install (CLI):**
 ```bash
-TOKEN=$(kirocrew token | grep -oP 'token=\K[^&]+')
-
-curl -s -X POST "http://localhost:5476/api/apps/install?token=$TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"source": "."}'
-
-curl -s -X POST "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN"
+kirocrew app install "$(pwd)"
+kirocrew app enable commit-oracle
 ```
+
+Pass the absolute path of your clone. For a gateway in Docker, copy the clone
+into the container first and run the same commands with
+`docker exec <container> kirocrew ...`.
 
 ### 3. Verify
 
-Open `http://localhost:5476` — you should see "Oracle" in the sidebar.
+Run `kirocrew token` and open the login link it prints. You should see "Oracle" in the sidebar, and `kirocrew app list` should show `commit-oracle` as enabled.
 
 ## Usage
 
@@ -214,20 +219,29 @@ What do the cards say about src/auth/?
 - **Daily** (Mon–Fri 9 AM) — standard three-card spread
 - **Weekly** (Monday 9 AM) — deep retrospective covering the full previous week
 
-Readings appear in the dashboard and deliver to connected channels (Slack, Discord, etc.).
+**Point the readings at a repository first.** A scheduled job starts in an empty
+working folder, so until you set a project path the agent finds no git history
+and declines to draw cards. Set it once for each job:
 
-### Windows (PowerShell) manual install
-
-```powershell
-$TOKEN = (kirocrew token) -replace '.*token=([^&]+).*', '$1'
-
-Invoke-RestMethod -Uri "http://localhost:5476/api/apps/install?token=$TOKEN" `
-  -Method POST -ContentType "application/json" `
-  -Body '{"source": "."}'
-
-Invoke-RestMethod -Uri "http://localhost:5476/api/apps/commit-oracle/enable?token=$TOKEN" `
-  -Method POST
+```bash
+kirocrew cron list                      # note the ids of the two commit-oracle jobs
+kirocrew cron update <job-id> --project-path /absolute/path/to/your/repo
 ```
+
+Times are read in the gateway's configured timezone, which is UTC if none is
+set. Change one with `kirocrew cron update <job-id> --timezone Europe/London`.
+
+Each run's reading is saved with the job and shown in its session in the chat
+sidebar. The Oracle dashboard page does not display readings yet.
+
+**What the agent may run without asking.** The agent's definition pre-approves
+read-only git commands (`git log`, `git shortlog`, `git show`, `git diff`,
+`git ls-files` and similar), plus one counting pipeline,
+`git log ... | sort | uniq -c | sort -rn | head -n N`, so scheduled readings
+work unattended. Commands chained with `;` or `&&`, other pipes, redirection and
+command substitution are not pre-approved, and in a scheduled run they are
+refused. Kiro CLI may also allow some simple read-only commands such as `cat`
+without a prompt.
 
 ## How It Works
 
