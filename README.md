@@ -264,16 +264,20 @@ also recreates the two cron jobs, so set their project paths again.
 
 The reading is also shown in the job's session in the chat sidebar.
 
-**What runs without asking.** Kiro Crew decides which of the agent's shell
-commands need your approval. It runs single read-only commands such as
-`git log`, `git show`, `git shortlog`, `git rev-list --count`, `git ls-files`
-and `git grep -l -w <name>` automatically. A command with a pipe, `;`, `&&`,
-redirection or command substitution waits for your approval in the dashboard,
-and in a scheduled run nobody is there to answer, so it is refused after three
-minutes. The agent is instructed to use only single read-only commands, so
-scheduled readings run without any approvals. The `toolsSettings` allowlist in
-`agents/tarot-reader.json` applies only when the agent runs under Kiro CLI on
-its own, outside Kiro Crew.
+**What runs without asking.** Kiro Crew never runs a git command without asking
+on its own; the agent's allowlist decides. `agents/tarot-reader.json` lists, in
+`toolsSettings.execute_bash.allowedCommands`, the exact read-only forms of
+`git log`, `git shortlog`, `git rev-list`, `git ls-files` and `git grep` that a
+reading uses, with every allowed option spelled out. Commands in those forms
+run without an approval prompt, in scheduled readings too. The allowlist
+applies under Kiro Crew (on its default backend Kiro Crew answers from it; on
+the Kiro CLI backend Kiro CLI does) and under Kiro CLI on its own. Anything
+outside it waits for your approval in the dashboard: other git subcommands
+such as `git show`, `git diff` or `git branch`, options that write such as
+`--output`, and any command with a pipe, `;`, `&&`, redirection or command
+substitution. In a scheduled run nobody is there to answer, so those are
+refused after three minutes. The agent is instructed to use only the listed
+forms, so scheduled readings run without any approvals.
 
 ## How It Works
 

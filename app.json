@@ -1,6 +1,7 @@
 {
   "name": "commit-oracle",
   "version": "1.0.0",
+  "minKiroCrewVersion": "0.13.0",
   "displayName": "Commit Oracle",
   "description": "A daily code health oracle that draws three-card tarot spreads from your codebase — surfacing past decisions, present hotspots, and future risks with concrete metrics and actionable commands.",
   "author": "reprodev",
