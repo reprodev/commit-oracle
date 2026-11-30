@@ -255,10 +255,12 @@ Past Readings. **🔮 Draw now** runs the daily job immediately; the new reading
 appears in one to three minutes. A reading without a valid data block is still
 shown, as text.
 
-The first time you open the page after installing or updating, approve the
-app's requested permissions on its page in the dashboard (Apps > Library >
-Commit Oracle): access to `/api/apps/commit-oracle/readings` and app storage.
-Until then the page says it is not allowed to read its readings.
+Installing the app approves the permissions it declares: access to
+`/api/apps/commit-oracle/readings` and app storage. If an update adds new
+permissions, they stay off until you click **Approve new permissions** on the
+app's page in the dashboard (Apps > Library > Commit Oracle); until then the
+page says it is not allowed to read its readings. Uninstalling and reinstalling
+also recreates the two cron jobs, so set their project paths again.
 
 The reading is also shown in the job's session in the chat sidebar.
 
