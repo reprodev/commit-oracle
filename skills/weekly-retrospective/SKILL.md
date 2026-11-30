@@ -110,22 +110,24 @@ The three intentions should be:
 
 ## Data Collection (Extended)
 
-In addition to the standard 10 commands, the weekly reading should also gather:
+In addition to the standard data collection, the weekly reading should also gather the following. Run each command on its own, in exactly this shape: scheduled readings run with nobody to approve commands, so a command with a pipe (including a `|` inside quotes), `;`, `&&` or redirection waits for approval and is refused after three minutes. Count by reading the output, not with `wc`, `sort` or `uniq`.
 
 ```bash
-# Week-over-week comparison
-git log --oneline --since="14 days ago" --until="7 days ago" | wc -l   # last week's commits
-git log --oneline --since="7 days ago" | wc -l                         # this week's commits
+# Week-over-week comparison: exact counts for each window
+git rev-list --count --since="14 days ago" --until="7 days ago" HEAD   # last week's commits
+git rev-list --count --since="7 days ago" HEAD                          # this week's commits
 
-# Bug-fix ratio comparison
-git log --oneline --grep="fix\|bug" --since="14 days ago" --until="7 days ago" | wc -l
-git log --oneline --grep="fix\|bug" --since="7 days ago" | wc -l
+# Bug-fix ratio comparison: one --grep per word (git combines them with OR); -i ignores case
+git rev-list --count -i --grep=fix --grep=bug --since="14 days ago" --until="7 days ago" HEAD
+git rev-list --count -i --grep=fix --grep=bug --since="7 days ago" HEAD
 
-# Files that were hot last week but quiet this week (resolved?)
-git log --since="14 days ago" --until="7 days ago" --name-only --format="" | sort | uniq -c | sort -rn | head -10
+# Files that were hot last week but quiet this week (resolved?): list the files changed in each window,
+# then count how often each appears yourself
+git log --since="14 days ago" --until="7 days ago" --name-only --format=
 
 # New coupling (files changed together this week that weren't before)
-git log --since="7 days ago" --name-only --format="" | sort | uniq -c | sort -rn | head -20
+git log --since="7 days ago" --name-only --format=%h
+git log --format=%h -- <file>   # once per file, to compare hash lists
 ```
 
 ## Tone
