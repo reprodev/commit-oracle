@@ -60,7 +60,7 @@ Speed without safeguards is catching up to you.
 🎯 Top Priority: Add tests to src/services/notifications/ before it ships.
 ```
 
-> Open `docs/demo.html` in a browser to see a mockup of the planned dashboard with expandable past readings. The installed Oracle page does not display readings yet.
+> Open `docs/demo.html` in a browser for a static mockup of the dashboard design.
 
 ## Features
 
@@ -69,7 +69,7 @@ Speed without safeguards is catching up to you.
 | 🤖 Agent | Analyses git history, file churn, co-change patterns, bug-fix ratios, and contributor activity |
 | 📚 Skill | Maps 18 tarot archetypes to code situations with per-card metrics and action templates |
 | ⏰ Cron | Daily reading (weekdays 9 AM) + deep weekly reading (Mondays) |
-| 📊 Dashboard | Oracle page with card display, metrics, actions and history. Readings are not wired to it yet, so it shows an empty state (see `docs/demo.html` for the intended design) |
+| 📊 Dashboard | Oracle page showing the latest reading as cards (metrics, actions, trends, top priority), past readings, and a Draw now button |
 
 ## The Tarot Deck
 
@@ -114,6 +114,10 @@ commit-oracle/
 ├── app.json                        ← App manifest (agents, skills, crons, UI)
 ├── agents/
 │   └── tarot-reader.json           ← Agent definition and prompt
+├── backend/                        ← In-gateway Python that stores readings for the dashboard
+│   ├── routes.py                   ← GET /readings, POST /readings/draw
+│   ├── store.py                    ← Saves each cron reading, parses its data block
+│   └── hooks.py                    ← Starts the once-a-minute capture loop
 ├── skills/
 │   └── tarot-reading/
 │       └── SKILL.md                ← Tarot archetype mappings and reading format
@@ -154,6 +158,12 @@ commit-oracle/
   to `true` in `~/.kiro/crew/config.json` to trust all third-party apps.
   If you edit `config.json` by hand, the gateway keeps its saved copy until you
   approve the change in Settings > Security or with `kirocrew config pending`.
+- **Executable code.** The app ships a small Python backend (`backend/`) that
+  Kiro Crew runs **inside the gateway process, with the gateway's full
+  privileges and no sandbox**. It only lists the app's own two cron jobs, saves
+  each finished reading in the app's own storage, and serves two routes under
+  `/api/apps/commit-oracle/`. It makes no network calls and runs no shell
+  commands. Read `backend/` before you trust the app.
 
 ## Installation
 
@@ -231,8 +241,26 @@ kirocrew cron update <job-id> --project-path /absolute/path/to/your/repo
 Times are read in the gateway's configured timezone, which is UTC if none is
 set. Change one with `kirocrew cron update <job-id> --timezone Europe/London`.
 
-Each run's reading is saved with the job and shown in its session in the chat
-sidebar. The Oracle dashboard page does not display readings yet.
+A change made with `kirocrew cron update` can take about a minute to show on the
+Oracle page. After updating the app, run `kirocrew cron list` again and check
+both jobs still have their project path: if an update fails to register the
+agent, Kiro Crew recreates the jobs without it.
+
+### The Oracle dashboard
+
+Each reading ends with a hidden data block. The app's backend checks the two
+jobs once a minute, saves each new reading (the newest 60 are kept), and the
+Oracle page in the sidebar shows the latest one as cards, with the rest under
+Past Readings. **🔮 Draw now** runs the daily job immediately; the new reading
+appears in one to three minutes. A reading without a valid data block is still
+shown, as text.
+
+The first time you open the page after installing or updating, approve the
+app's requested permissions on its page in the dashboard (Apps > Library >
+Commit Oracle): access to `/api/apps/commit-oracle/readings` and app storage.
+Until then the page says it is not allowed to read its readings.
+
+The reading is also shown in the job's session in the chat sidebar.
 
 **What runs without asking.** Kiro Crew decides which of the agent's shell
 commands need your approval. It runs single read-only commands such as
@@ -254,6 +282,8 @@ its own, outside Kiro Crew.
 3. **Card Selection** — Three cards are drawn for Past (historical forces), Present (current energy), and Future (predicted trajectory).
 
 4. **Structured Delivery** — Each card includes hard metrics, mystical interpretation, copy-pasteable actions, and trend tracking. The spread ends with a single Top Priority.
+
+5. **Dashboard** — The reading ends with a hidden JSON data block. The app's backend saves each finished reading and the Oracle page renders it as cards.
 
 ## Built With Kiro
 

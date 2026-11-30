@@ -18,12 +18,21 @@
   "heroImageDetail": "assets/hero-detail.png",
   "screenshots": ["assets/screenshot-reading.png"],
   "permissions": {
-    "cron": true
+    "cron": true,
+    "storage": true,
+    "api": ["/api/apps/commit-oracle/readings"]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes",
+      "on_startup": "backend.hooks:on_startup",
+      "on_shutdown": "backend.hooks:on_shutdown"
+    }
   },
   "agents": ["agents/tarot-reader.json"],
   "skills": ["skills/tarot-reading", "skills/weekly-retrospective"],
   "ui": {
-    "entry": "ui/dist/index.mjs",
+    "entry": "dist/index.mjs",
     "pages": [
       {
         "route": "/apps/commit-oracle",

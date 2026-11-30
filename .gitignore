@@ -21,3 +21,6 @@ Desktop.ini
 
 # Local publishing working notes (catalog submission prep — not app content)
 publishing/
+
+# Python bytecode
+__pycache__/
